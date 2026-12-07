@@ -106,6 +106,7 @@ export function createBits8(canvas: HTMLCanvasElement, opts: Bits8Options) {
   });
 
   let S = 1;
+  let CY = 0;
   const project = (x: number, y: number, z: number, rz: number, ry: number) => {
     // Spin about Z (infinity to 8), then a gentle turn about Y and a fixed tilt about X.
     let cx = Math.cos(rz), sx = Math.sin(rz);
@@ -122,7 +123,7 @@ export function createBits8(canvas: HTMLCanvasElement, opts: Bits8Options) {
     Z = Y * st + Z * ct;
     Y = Y2;
     const persp = 3.4 / (3.4 - Z);
-    return { x: W / 2 + X * S * persp, y: H / 2 + Y * S * persp, z: Z, p: persp };
+    return { x: W / 2 + X * S * persp, y: H / 2 - CY + Y * S * persp, z: Z, p: persp };
   };
 
   const rotateNormal = (nx: number, ny: number, nz: number, rz: number, ry: number) => {
@@ -144,9 +145,12 @@ export function createBits8(canvas: HTMLCanvasElement, opts: Bits8Options) {
     // The sideways infinity is twice as wide as the upright 8, so it forms at a size that fits the frame's width
     // and grows into the 8 as it spins. Curve plus tube spans 2.24 units sideways and 1.44 upright; the divisors
     // leave room for the 3D turn, perspective and loose dots so neither shape touches the edge.
+    // Upright, the tilt and perspective make the lower loop draw larger (measured: 1.05 S above centre, 1.19 S below),
+    // so the 8 is lifted by half the difference and sized to keep about 3% clearance at both ends.
     const fitInfinity = Math.min(H * 0.45, W / 2.7);
-    const fitEight = Math.min(H * 0.45, W / 1.85);
+    const fitEight = Math.min(H * 0.42, W / 1.85);
     S = fitInfinity + (fitEight - fitInfinity) * spin;
+    CY = 0.073 * S * spin;
     // Dots are sized for the desktop 8; scale them with the mark so a small 8 keeps the same fine grain.
     const unit = Math.min(1, Math.max(0.62, S / 300));
     const snap = (v: number) => Math.round(v * dpr) / dpr;
