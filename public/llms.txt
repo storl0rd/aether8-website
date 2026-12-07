@@ -1,0 +1,31 @@
+# Aether8 AI Consulting Inc.
+
+> Aether8 is an AI engineering firm in London, Ontario, Canada. We redesign a business's processes, build AI systems around how its team actually works, and keep them running in production with SRE-grade reliability. We serve small and medium-sized businesses across Canada.
+
+How we work: Discover (map the real workflow, data and a measurable outcome), Deploy (embed with the team and build into their CRM, data and process, with guardrails, audit trails and observability from day one), Run (a support window after launch, then an optional operating retainer).
+
+Engagements are tailored: every system and product instance is scoped to the client's workflow, data and stack. There are no pricing tiers; pricing reflects the engagement. Contact: hello@aether8.ai
+
+## Services
+
+- [AI Process Engineering](https://aether8.ai/#services): Redesign operational processes so people and AI each do what they do best, before anything is automated.
+- [AI Workflow Automation](https://aether8.ai/#services): Agentic workflows for data entry, approvals, reporting and cross-system coordination, end to end and auditable.
+- [Forward-Deployed Engineering](https://aether8.ai/#services): Engineers embed with the client team and ship working AI into how work actually gets done.
+- [Social Media Automation](https://aether8.ai/#services): A consistent brand voice across LinkedIn, Instagram and beyond: content drafted with AI in your voice, reviewed by you, scheduled automatically.
+- [Marketing and Lead Gen](https://aether8.ai/#services): Email campaigns, lead nurturing sequences and funnel analytics that keep running without someone babysitting them.
+- [AI Enablement and Training](https://aether8.ai/#services): Practical workshops, adoption playbooks and strategy sessions that turn a team into confident AI operators.
+- [Security, Reliability and Observability](https://aether8.ai/#services): Production AI with guardrails built in: audit trails, human review for edge cases, and SRE-grade monitoring.
+
+## Products
+
+Each product is a foundational platform configured per client, not a fixed SaaS feature set.
+
+- [Pursuit](https://aether8.ai/pursuit/) (live): AI sales research agent. Maps your ideal customer profile, surfaces decision-makers, scores accounts and drafts personalised outreach. CRM-ready output.
+- [Showwalker](https://aether8.ai/showwalker/) (early access): Turns a tradeshow exhibitor list into a scored, qualified lead pipeline, pushed to your CRM.
+- [Scrnr](https://aether8.ai/scrnr/) (early access): Contact verification, pre-screening and lead routing so only qualified, reachable contacts reach your team.
+
+## Company
+
+- [About Aether8](https://aether8.ai/about/): Founded by a technology veteran with over 25 years across the internet, mobile, cloud and AI eras, with a background in infrastructure and site reliability engineering.
+- Location: London, Ontario, Canada. Serving businesses across Canada.
+- Principles: reliability is non-negotiable; tailored over templated; measurable outcomes only.

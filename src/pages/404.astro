@@ -1,0 +1,32 @@
+---
+import Layout from '../layouts/Layout.astro';
+import SiteNav from '../components/SiteNav.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import Arrow from '../components/Arrow.astro';
+---
+
+<Layout
+  title="Page not found | Aether8"
+  description="This page doesn't exist. Head back to Aether8 to see our services, products and how we work."
+  noindex
+>
+  <SiteNav />
+
+  <main id="main">
+    <section class="py-24 md:py-40" aria-labelledby="nf-title">
+      <div class="wrap grid-12 gap-y-10">
+        <p class="label col-span-12 text-ink-soft">Error 404</p>
+        <h1 id="nf-title" class="display col-span-12 lg:col-span-9">This page isn't in the loop.</h1>
+        <p class="col-span-12 max-w-[34rem] text-lg text-ink-soft lg:col-span-6">
+          The link may be old, or the address may have a typo. Everything we do is one click away from here.
+        </p>
+        <div class="col-span-12 flex flex-wrap gap-3">
+          <a href="/" class="btn">Back to home<Arrow /></a>
+          <a href="/#services" class="btn btn-line">Our services</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <SiteFooter />
+</Layout>

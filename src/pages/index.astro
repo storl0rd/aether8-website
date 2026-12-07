@@ -1,4 +1,5 @@
 ---
+import { serviceCatalogSchema } from '../lib/schema';
 import Layout from '../layouts/Layout.astro';
 import SiteNav from '../components/SiteNav.astro';
 import SiteFooter from '../components/SiteFooter.astro';
@@ -11,6 +12,7 @@ import Lead from '../components/Lead.astro';
 const groups = [
   {
     title: 'Redesign and build',
+    short: 'Build',
     services: [
       {
         name: 'AI Process Engineering',
@@ -46,6 +48,7 @@ const groups = [
   },
   {
     title: 'Enable and protect',
+    short: 'Protect',
     services: [
       {
         name: 'AI Enablement and Training',
@@ -145,6 +148,7 @@ const principles = [
   title="Aether8 AI Consulting | London, Ontario | Agentic AI"
   description="Forward-deployed agentic AI engineering for SMBs in London, Ontario and across Canada. Custom AI solutions, workflow automation, and SRE-grade reliability."
   ogImage="/og-home.png"
+  schema={serviceCatalogSchema(groups.flatMap((g) => g.services))}
 >
   <SiteNav />
 
@@ -200,7 +204,7 @@ const principles = [
                 aria-selected={gi === 0 ? 'true' : 'false'}
                 tabindex={gi === 0 ? 0 : -1}
               >
-                <span class="switch-name">{g.title}</span>
+                <span class="switch-name"><span class="name-full">{g.title}</span><span class="name-short">{g.short ?? g.title}</span></span>
               </button>
             ))}
           </div>
@@ -458,8 +462,12 @@ const principles = [
   .loop-word.lit { color: var(--color-ivory); text-shadow: 0 0 14px rgb(255 122 69 / 0.55), 0 0 4px rgb(244 238 226 / 0.45); }
   @media (prefers-reduced-motion: reduce) {
     .loop-word { transition: none; text-shadow: 0 0 10px rgb(255 122 69 / 0.3); }
+    /* Gentler, not none: the finished 8 fades in rather than appearing at once. */
+    .bits-canvas { animation: canvas-in 500ms ease both; }
     .hero-out :global(.w) { transition: none; opacity: 1; filter: none; transform: none; }
   }
+
+  @keyframes canvas-in { from { opacity: 0; } to { opacity: 1; } }
 
   @media (max-width: 1023px) {
     .hero { min-height: 0; }
@@ -470,7 +478,7 @@ const principles = [
       column-gap: 0.75rem;
       row-gap: 0;
       align-items: center;
-      padding-block: 2.25rem 10rem;
+      padding-block: 2.25rem 6rem;
     }
     .hero-grid > div:first-child { display: contents; }
     .hero-title { grid-area: head; align-self: end; font-size: clamp(1.6rem, 7vw, 3.4rem); font-stretch: 106%; }
@@ -483,6 +491,7 @@ const principles = [
   }
   @media (max-width: 639px) {
     .loop-word { display: none; }
+    .hero-actions .btn { flex: 1 1 100%; }
   }
 
   /* Product switcher */
@@ -504,6 +513,9 @@ const principles = [
     border-top: 3px solid transparent;
     transition: background-color 220ms ease, color 220ms ease, border-color 220ms ease;
   }
+  .switch-name { transition: transform 120ms var(--ease-out-strong); }
+  .switch-tab:active .switch-name { transform: scale(0.97); }
+  .name-short { display: none; }
   .switch-tab + .switch-tab { border-left: 1px solid var(--color-rule); }
   .switch-name { font-size: 1.25rem; font-weight: 800; font-stretch: 116%; }
   .switch-tab[aria-selected='true'] {
@@ -525,6 +537,8 @@ const principles = [
     .switch-tab { flex-direction: row; align-items: center; justify-content: space-between; gap: 0.35rem; padding: 0.9rem 0.6rem; min-width: 0; }
     .switch-name { font-size: 0.8rem; font-stretch: 100%; min-width: 0; }
     .switch-tab .status { font-size: 0; gap: 0; }
+    .name-full { display: none; }
+    .name-short { display: inline; }
   }
 
   /* See it run */
@@ -685,22 +699,23 @@ const principles = [
         animate(words, { transform: ['translateY(105%)', 'translateY(0)'] }, { delay: stagger(0.07), duration: 0.9, ease });
         animate(rotor, { transform: ['translateY(105%)', 'translateY(0)'] }, { delay: 0.35, duration: 0.9, ease });
       }, { amount: 0.2 });
-
-      const leave = { transform: 'translateY(-55%)', opacity: 0, filter: 'blur(6px)' };
-      const enter = { transform: ['translateY(55%)', 'translateY(0)'], opacity: [0, 1], filter: ['blur(6px)', 'blur(0px)'] };
-      let k = 0;
-      setInterval(async () => {
-        if (document.hidden) return;
-        k = (k + 1) % flows.length;
-        const f = flows[k];
-        await animate([rotor, inEl], leave, { duration: 0.3, ease: 'easeIn' }).finished;
-        rotor.textContent = f.word;
-        inEl.textContent = f.input;
-        bits.pulse();
-        stream(f.output);
-        animate([rotor, inEl], enter, { duration: 0.5, ease, delay: stagger(0.06) });
-      }, 4800);
     }
+
+    // Word swaps: rise and blur normally; under reduced motion a plain crossfade, so the copy still cycles without movement.
+    const leave = reduce ? { opacity: 0 } : { transform: 'translateY(-55%)', opacity: 0, filter: 'blur(6px)' };
+    const enter = reduce ? { opacity: [0, 1] } : { transform: ['translateY(55%)', 'translateY(0)'], opacity: [0, 1], filter: ['blur(6px)', 'blur(0px)'] };
+    let k = 0;
+    setInterval(async () => {
+      if (document.hidden) return;
+      k = (k + 1) % flows.length;
+      const f = flows[k];
+      await animate([rotor, inEl], leave, { duration: 0.26, ease: [0.77, 0, 0.175, 1] }).finished;
+      rotor.textContent = f.word;
+      inEl.textContent = f.input;
+      bits.pulse();
+      stream(f.output);
+      animate([rotor, inEl], enter, { duration: reduce ? 0.3 : 0.5, ease, delay: reduce ? 0 : stagger(0.06) });
+    }, 4800);
   }
 
   // Switchers (services, products): accessible tabs with arrow-key support
@@ -713,8 +728,9 @@ const principles = [
         t.setAttribute('aria-selected', String(on));
         t.tabIndex = on ? 0 : -1;
         panels[i].hidden = !on;
-        if (on) {
-          panels[i].classList.remove('entering');
+        panels[i].classList.remove('entering');
+        // Pointer changes ease in; keyboard changes are instant (never animate keyboard-driven actions).
+        if (on && !focus) {
           void panels[i].offsetWidth;
           panels[i].classList.add('entering');
         }

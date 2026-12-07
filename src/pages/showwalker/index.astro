@@ -1,4 +1,5 @@
 ---
+import { productSchema } from '../../lib/schema';
 import Layout from '../../layouts/Layout.astro';
 import SiteNav from '../../components/SiteNav.astro';
 import Mark from '../../components/Mark.astro';
@@ -6,6 +7,8 @@ import SiteFooter from '../../components/SiteFooter.astro';
 import CloseCta from '../../components/CloseCta.astro';
 import SampleTable from '../../components/SampleTable.astro';
 import Arrow from '../../components/Arrow.astro';
+
+const description = 'Showwalker turns any tradeshow exhibitor list into a scored, qualified lead pipeline. Researched, keyword-matched, and pushed to your CRM automatically.';
 
 const talk = 'mailto:hello@aether8.ai?subject=Showwalker%3A%20Let%27s%20talk';
 
@@ -52,7 +55,8 @@ const features = [
 
 <Layout
   title="Showwalker: AI Tradeshow Intelligence | Aether8"
-  description="Showwalker turns any tradeshow exhibitor list into a scored, qualified lead pipeline. Researched, keyword-matched, and pushed to your CRM automatically."
+  description={description}
+  schema={productSchema('Showwalker', 'showwalker', description)}
   ogImage="/og-showwalker.png"
 >
   <SiteNav

@@ -79,9 +79,17 @@ const {
     transform-origin: left;
     transition: transform 240ms var(--ease-out-strong);
   }
-  .nav-link:hover::after,
   .nav-link[aria-current='page']::after {
     transform: scaleX(1);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .nav-link:hover::after { transform: scaleX(1); }
+  }
+  .nav-toggle {
+    transition: transform 120ms var(--ease-out-strong);
+  }
+  .nav-toggle:active {
+    transform: scale(0.96);
   }
   .nav-link[aria-current='page'] {
     color: var(--color-fg);

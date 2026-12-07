@@ -1,4 +1,5 @@
 ---
+import { productSchema } from '../../lib/schema';
 import Layout from '../../layouts/Layout.astro';
 import SiteNav from '../../components/SiteNav.astro';
 import Mark from '../../components/Mark.astro';
@@ -6,6 +7,8 @@ import SiteFooter from '../../components/SiteFooter.astro';
 import CloseCta from '../../components/CloseCta.astro';
 import SampleTable from '../../components/SampleTable.astro';
 import Arrow from '../../components/Arrow.astro';
+
+const description = 'Pursuit is an AI sales research agent that maps your ICP, surfaces decision-makers and drafts personalised outreach, so your team spends its time selling.';
 
 const talk = 'mailto:hello@aether8.ai?subject=Pursuit%3A%20Let%27s%20talk';
 
@@ -36,7 +39,8 @@ const steps = [
 
 <Layout
   title="Pursuit: AI Sales Research Agent | Aether8"
-  description="Pursuit is an AI-powered sales research agent that maps your ICP, surfaces decision-makers, and drafts personalised outreach. Your team spends their time selling, not searching."
+  description={description}
+  schema={productSchema('Pursuit', 'pursuit', description)}
   ogImage="/og-pursuit.png"
 >
   <SiteNav
