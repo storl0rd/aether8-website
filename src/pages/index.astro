@@ -6,6 +6,7 @@ import Mark from '../components/Mark.astro';
 import Arrow from '../components/Arrow.astro';
 import CloseCta from '../components/CloseCta.astro';
 import SampleTable from '../components/SampleTable.astro';
+import Lead from '../components/Lead.astro';
 
 const groups = [
   {
@@ -98,6 +99,23 @@ const products = [
   },
 ];
 
+const chat = [
+  { who: 'them', text: 'Hi, we need help with our quote requests. They pile up in a shared inbox.' },
+  { who: 'agent', text: 'Happy to help. Roughly how many come in each week, and who replies today?' },
+  { who: 'them', text: 'About 120. Two people on the sales team handle them between other work.' },
+  { who: 'agent', text: "Thanks. I've logged your workflow and booked a discovery call for Thursday at 10:00." },
+];
+
+// Illustrative 14-day success rate around a 99% service-level target
+const runs = [99.1, 99.4, 98.9, 99.6, 99.7, 99.2, 98.6, 99.5, 99.8, 99.6, 99.3, 99.7, 99.8, 99.6];
+const CW = 400, CH = 150, PAD = 8;
+const yOf = (v: number) => PAD + (1 - (v - 98) / 2) * (CH - PAD * 2);
+const xOf = (i: number) => (i / (runs.length - 1)) * CW;
+const linePath = runs.map((v, i) => `${i ? 'L' : 'M'}${xOf(i).toFixed(1)},${yOf(v).toFixed(1)}`).join(' ');
+const areaPath = `${linePath} L${CW},${CH} L0,${CH} Z`;
+const sloY = yOf(99);
+const dip = runs.indexOf(Math.min(...runs));
+
 const talkAbout = (name: string) => `mailto:hello@aether8.ai?subject=${encodeURIComponent(`Talk to Aether8 about ${name}`)}`;
 
 const steps = [
@@ -172,17 +190,31 @@ const principles = [
             <p class="mt-6 max-w-[30rem] text-ink-soft">Seven practices, one team. Every engagement is scoped to your workflow, your data and your stack.</p>
           </div>
         </div>
-        <div class="col-span-12 space-y-14 lg:col-span-8">
-          {groups.map((g) => (
-            <div class="sr">
-              <h3 class="label border-b-2 border-fg pb-3 text-link">{g.title}</h3>
+        <div class="col-span-12 sr lg:col-span-8">
+          <div class="switch-tabs" role="tablist" aria-label="Service groups">
+            {groups.map((g, gi) => (
+              <button
+                type="button"
+                role="tab"
+                class="switch-tab"
+                id={`tab-svc-${gi}`}
+                aria-controls={`panel-svc-${gi}`}
+                aria-selected={gi === 0 ? 'true' : 'false'}
+                tabindex={gi === 0 ? 0 : -1}
+              >
+                <span class="switch-name">{g.title}</span>
+              </button>
+            ))}
+          </div>
+          {groups.map((g, gi) => (
+            <div role="tabpanel" class="switch-panel svc-panel border border-t-0 border-rule bg-card" id={`panel-svc-${gi}`} aria-labelledby={`tab-svc-${gi}`}>
               <ul>
                 {g.services.map((sv) => (
-                  <li class="border-b border-rule">
-                    <a class="service-row group grid gap-x-8 gap-y-3 py-8 md:grid-cols-[minmax(0,17rem)_1fr_auto]" href={talkAbout(sv.name)}>
-                      <h4 class="text-2xl font-extrabold leading-tight [font-stretch:112%] md:text-[1.7rem]">{sv.name}</h4>
+                  <li class="svc-item">
+                    <a class="service-row group grid gap-x-8 gap-y-3 py-8 md:grid-cols-[minmax(0,15rem)_1fr_auto]" href={talkAbout(sv.name)}>
+                      <h3 class="text-2xl font-extrabold leading-tight [font-stretch:112%] md:text-[1.6rem]">{sv.name}</h3>
                       <div>
-                        <p class="max-w-[38rem] text-ink-soft">{sv.body}</p>
+                        <Lead class="max-w-[36rem] text-ink-soft" text={sv.body} />
                         <p class="label mt-4 text-ink-mute">{sv.tags.join(' / ')}</p>
                       </div>
                       <span class="service-cta label hidden items-center gap-2 self-start pt-2 text-link md:flex">Talk to Us <Arrow /></span>
@@ -208,10 +240,60 @@ const principles = [
           {steps.map((s) => (
             <li>
               <h3 class="text-3xl [font-stretch:118%]">{s.name}</h3>
-              <p class="mt-4 max-w-[24rem] text-ivory/85">{s.body}</p>
+              <Lead class="mt-4 max-w-[24rem] text-ivory/75" text={s.body} on="field" />
             </li>
           ))}
         </ol>
+      </div>
+    </section>
+
+    <!-- See it run -->
+    <section id="live" class="py-24 md:py-32" aria-labelledby="live-title">
+      <div class="wrap">
+        <h2 id="live-title" class="headline max-w-[44rem]">See it run.</h2>
+        <p class="mt-6 max-w-[38rem] text-ink-soft">Every system we deploy works alongside your customers or your team, and reports on itself. Two views of what that looks like.</p>
+
+        <div class="mt-14 grid gap-6 lg:grid-cols-12">
+          <figure class="live-card panel panel-ink sr lg:col-span-7">
+            <span class="cross"></span><span class="cross"></span><span class="cross"></span><span class="cross"></span>
+            <ol class="chat" data-inview aria-label="Illustrative conversation between a prospect and an AI agent">
+              {chat.map((m) => (
+                <li class:list={['bubble', m.who === 'agent' ? 'bubble-agent' : 'bubble-them']}>
+                  <span class="bubble-who label">{m.who === 'agent' ? 'Agent' : 'Prospect'}</span>
+                  {m.text}
+                </li>
+              ))}
+              <li class="bubble-done status label">Qualified, routed to sales</li>
+            </ol>
+            <figcaption class="live-cap">
+              <b class="text-ivory">Agents that talk, qualify and hand off.</b>
+              <span>Across email, chat and phone, with a person in the loop for anything unusual. Illustrative conversation.</span>
+            </figcaption>
+          </figure>
+
+          <figure class="live-card obs sr border border-rule bg-card lg:col-span-5">
+            <div class="obs-head">
+              <p class="label text-ink-mute">Workflow success rate, 14 days</p>
+              <p class="obs-value tnum">99.4%<span class="obs-target label">Target 99%</span></p>
+            </div>
+            <svg class="obs-chart" data-inview viewBox={`0 0 ${CW} ${CH}`} aria-hidden="true">
+              <path class="obs-area" d={areaPath} />
+              <line class="obs-slo" x1="0" x2={CW} y1={sloY} y2={sloY} />
+              <path class="obs-line" d={linePath} pathLength="1" />
+              <circle class="obs-dip" cx={xOf(dip)} cy={yOf(runs[dip])} r="4" />
+            </svg>
+            <p class="obs-note"><span class="obs-note-mark" aria-hidden="true"></span>Day 7 dipped below target. The change was rolled back automatically and logged for review.</p>
+            <dl class="obs-stats">
+              <div><dt class="label text-ink-mute">Runs today</dt><dd class="tnum">1,284</dd></div>
+              <div><dt class="label text-ink-mute">Sent to a person</dt><dd class="tnum">3.1%</dd></div>
+              <div><dt class="label text-ink-mute">p95 response</dt><dd class="tnum">1.8s</dd></div>
+            </dl>
+            <figcaption class="live-cap obs-cap">
+              <b class="text-fg">Every decision logged and measured.</b>
+              <span class="text-ink-soft">SRE-grade monitoring on every deployment. Illustrative sample, not live data.</span>
+            </figcaption>
+          </figure>
+        </div>
       </div>
     </section>
 
@@ -223,12 +305,33 @@ const principles = [
           Three platforms across one customer lifecycle. Each is deployed and configured for your business, not handed over as a fixed tool.
         </p>
 
-        <div class="mt-16 space-y-6">
+        <div class="prod-switch mt-14 sr">
+          <div class="switch-tabs" role="tablist" aria-label="Products">
+            {products.map((pr, i) => (
+              <button
+                type="button"
+                role="tab"
+                class="switch-tab"
+                id={`tab-${pr.name.toLowerCase()}`}
+                aria-controls={`panel-${pr.name.toLowerCase()}`}
+                aria-selected={i === 0 ? 'true' : 'false'}
+                tabindex={i === 0 ? 0 : -1}
+              >
+                <span class="switch-name">{pr.name}</span>
+                <span class:list={['status label', { 'status-open': pr.open }]}>{pr.status}</span>
+              </button>
+            ))}
+          </div>
           {products.map((pr, i) => (
-            <article class:list={['prod-row sr grid border border-rule bg-card lg:grid-cols-2', { 'prod-flip': i % 2 === 1 }]}>
-              <div class="prod-copy flex flex-col justify-center p-8 sm:p-12">
+            <article
+              role="tabpanel"
+              class="switch-panel grid border border-t-0 border-rule bg-card lg:grid-cols-2"
+              id={`panel-${pr.name.toLowerCase()}`}
+              aria-labelledby={`tab-${pr.name.toLowerCase()}`}
+              data-index={i}
+            >
+              <div class="flex flex-col justify-center p-8 sm:p-12">
                 <h3 class="text-3xl [font-stretch:122%] sm:text-4xl">{pr.name}</h3>
-                <p class:list={['status label mt-4 text-fg', { 'status-open': pr.open }]}>{pr.status}</p>
                 <p class="mt-5 max-w-[30rem] text-lg leading-snug">{pr.line}</p>
                 <ul class="list-square mt-6 space-y-2 text-ink-soft">
                   {pr.bullets.map((b) => <li>{b}</li>)}
@@ -237,9 +340,7 @@ const principles = [
               </div>
               <div class:list={['panel', pr.panel]} aria-hidden="true">
                 <span class="cross"></span><span class="cross"></span><span class="cross"></span><span class="cross"></span>
-                <div class="tilt-in">
-                  <SampleTable title={pr.table.title} columns={pr.table.columns} rows={pr.table.rows} bars={pr.table.bars} note={pr.table.note} />
-                </div>
+                <SampleTable title={pr.table.title} columns={pr.table.columns} rows={pr.table.rows} bars={pr.table.bars} note={pr.table.note} />
               </div>
             </article>
           ))}
@@ -264,7 +365,7 @@ const principles = [
           {principles.map((p) => (
             <div class="sr border-t-2 border-fg pt-5">
               <h3 class="text-xl [font-stretch:112%]">{p.name}</h3>
-              <p class="mt-3 text-ink-soft">{p.body}</p>
+              <Lead class="mt-3 text-ink-soft" text={p.body} />
             </div>
           ))}
         </div>
@@ -371,9 +472,98 @@ const principles = [
     .hero-flow { font-size: 0.95rem; }
   }
 
-  .prod-flip .prod-copy { order: 2; }
-  @media (max-width: 1023px) {
-    .prod-flip .prod-copy { order: 0; }
+  /* Product switcher */
+  .switch-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border: 1px solid var(--color-rule);
+    background: var(--color-mist);
+  }
+  .switch-tab {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.1rem 1.5rem;
+    text-align: left;
+    cursor: pointer;
+    color: var(--color-ink-soft);
+    border-top: 3px solid transparent;
+    transition: background-color 220ms ease, color 220ms ease, border-color 220ms ease;
+  }
+  .switch-tab + .switch-tab { border-left: 1px solid var(--color-rule); }
+  .switch-name { font-size: 1.25rem; font-weight: 800; font-stretch: 116%; }
+  .switch-tab[aria-selected='true'] {
+    background: var(--color-card);
+    color: var(--color-fg);
+    border-top-color: var(--color-ultra);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .switch-tab:not([aria-selected='true']):hover { color: var(--color-fg); }
+  }
+  .svc-panel { padding-inline: clamp(1.25rem, 3vw, 2.25rem); }
+  .svc-item + .svc-item { border-top: 1px solid var(--color-rule); }
+  .switch-panel.entering { animation: panel-in 320ms var(--ease-out-strong); }
+  @keyframes panel-in {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: none; }
+  }
+  @media (max-width: 640px) {
+    .switch-tab { flex-direction: row; align-items: center; justify-content: space-between; gap: 0.35rem; padding: 0.9rem 0.6rem; min-width: 0; }
+    .switch-name { font-size: 0.8rem; font-stretch: 100%; min-width: 0; }
+    .switch-tab .status { font-size: 0; gap: 0; }
+  }
+
+  /* See it run */
+  .live-card { margin: 0; }
+  .live-card.panel {
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: space-between;
+    gap: 2rem;
+    min-height: 34rem;
+  }
+  .live-card.panel > :not(.cross) { max-width: none; }
+  .chat { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.85rem; }
+  .bubble {
+    max-width: 78%;
+    padding: 0.85rem 1rem;
+    font-size: 0.975rem;
+    line-height: 1.45;
+    transition: opacity 400ms ease, transform 500ms var(--ease-out-strong);
+  }
+  .bubble-who { display: block; margin-bottom: 0.3rem; font-size: 0.6875rem; opacity: 0.7; }
+  .bubble-them { align-self: flex-end; color: var(--color-ivory); box-shadow: inset 0 0 0 1.5px rgb(244 238 226 / 0.35); }
+  .bubble-agent { align-self: flex-start; background: var(--color-ivory); color: var(--color-ink); }
+  .bubble-done { align-self: flex-start; color: var(--color-ivory); margin-top: 0.25rem; transition: opacity 400ms ease, transform 500ms var(--ease-out-strong); }
+  .chat > :nth-child(2) { transition-delay: 0.7s; }
+  .chat > :nth-child(3) { transition-delay: 1.4s; }
+  .chat > :nth-child(4) { transition-delay: 2.1s; }
+  .chat > :nth-child(5) { transition-delay: 2.8s; }
+  :global(.js) .chat:not(.is-in) > li { opacity: 0; transform: translateY(10px); }
+  .live-cap { display: grid; gap: 0.35rem; }
+  .live-cap b { font-size: 1.15rem; font-stretch: 112%; }
+  .live-cap span { color: rgb(244 238 226 / 0.75); font-size: 0.95rem; }
+
+  .obs { display: flex; flex-direction: column; padding: 2rem; gap: 1.25rem; }
+  .obs-value { margin-top: 0.4rem; font-size: 3rem; font-weight: 800; font-stretch: 115%; line-height: 1; display: flex; align-items: baseline; gap: 0.9rem; }
+  .obs-target { font-size: 0.75rem; color: var(--color-signal); }
+  .obs-chart { width: 100%; height: auto; overflow: visible; }
+  .obs-area { fill: var(--color-ultra-wash); }
+  .obs-line { fill: none; stroke: var(--color-link); stroke-width: 2.5; stroke-dasharray: 1; stroke-dashoffset: 0; transition: stroke-dashoffset 1.4s var(--ease-out-strong); }
+  :global(.js) .obs-chart:not(.is-in) .obs-line { stroke-dashoffset: 1; }
+  .obs-slo { stroke: var(--color-signal); stroke-width: 1.5; stroke-dasharray: 5 5; }
+  .obs-dip { fill: var(--color-signal); }
+  .obs-note { display: flex; gap: 0.6rem; font-size: 0.9rem; color: var(--color-ink-soft); }
+  .obs-note-mark { flex-shrink: 0; width: 8px; height: 8px; margin-top: 0.45rem; background: var(--color-signal); }
+  .obs-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; border-top: 1px solid var(--color-rule); padding-top: 1.1rem; margin: 0; }
+  .obs-stats dd { margin: 0.3rem 0 0; font-size: 1.35rem; font-weight: 750; font-stretch: 110%; }
+  .obs-cap { margin-top: auto; }
+  .obs-cap span { color: var(--color-ink-soft); }
+  @media (prefers-reduced-motion: reduce) {
+    .bubble, .bubble-done, .obs-line { transition: none; }
+    :global(.js) .chat:not(.is-in) > li { opacity: 1; transform: none; }
+    :global(.js) .obs-chart:not(.is-in) .obs-line { stroke-dashoffset: 0; }
   }
 
   /* Service rows: a tint wipes in from the left on hover, the CTA slides into place */
@@ -394,7 +584,7 @@ const principles = [
     clip-path: inset(0 100% 0 0);
     transition: clip-path 260ms var(--ease-out-strong);
   }
-  .service-row h4 { transition: color 200ms ease; }
+  .service-row h3 { transition: color 200ms ease; }
   .service-cta {
     opacity: 0;
     transform: translateX(-6px);
@@ -404,7 +594,7 @@ const principles = [
   .service-row:focus-visible .service-cta { opacity: 1; transform: none; }
   @media (hover: hover) and (pointer: fine) {
     .service-row:hover::before { clip-path: inset(0 0 0 0); }
-    .service-row:hover h4 { color: var(--color-link); }
+    .service-row:hover h3 { color: var(--color-link); }
     .service-row:hover .service-cta { opacity: 1; transform: none; }
   }
   @media (prefers-reduced-motion: reduce) {
@@ -535,4 +725,31 @@ const principles = [
       }, { amount: 0.2 });
     }
   }
+
+  // Switchers (services, products): accessible tabs with arrow-key support
+  document.querySelectorAll<HTMLElement>('.switch-tabs').forEach((tablist) => {
+    const tabs = [...tablist.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+    const panels = tabs.map((t) => document.getElementById(t.getAttribute('aria-controls')!)!);
+    const select = (idx: number, focus = false) => {
+      tabs.forEach((t, i) => {
+        const on = i === idx;
+        t.setAttribute('aria-selected', String(on));
+        t.tabIndex = on ? 0 : -1;
+        panels[i].hidden = !on;
+        if (on) {
+          panels[i].classList.remove('entering');
+          void panels[i].offsetWidth;
+          panels[i].classList.add('entering');
+        }
+      });
+      if (focus) tabs[idx].focus();
+    };
+    panels.forEach((p, i) => { p.hidden = i !== 0; });
+    tabs.forEach((t, i) => t.addEventListener('click', () => select(i)));
+    tablist.addEventListener('keydown', (e) => {
+      const cur = tabs.findIndex((t) => t.getAttribute('aria-selected') === 'true');
+      const map: Record<string, number> = { ArrowRight: (cur + 1) % tabs.length, ArrowLeft: (cur - 1 + tabs.length) % tabs.length, Home: 0, End: tabs.length - 1 };
+      if (e.key in map) { e.preventDefault(); select(map[e.key], true); }
+    });
+  });
 </script>
