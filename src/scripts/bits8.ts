@@ -142,9 +142,10 @@ export function createBits8(canvas: HTMLCanvasElement, opts: Bits8Options) {
     const spin = easeInOut((t - 2.3) / 1.2);
     const rz = spin * (Math.PI / 2);
     // The sideways infinity is twice as wide as the upright 8, so it forms at a size that fits the frame's width
-    // (curve plus tube spans 2.24 units) and grows into the 8 as it spins.
-    const fitInfinity = Math.min(H * 0.45, W / 2.4);
-    const fitEight = Math.min(H * 0.45, W / 1.5);
+    // and grows into the 8 as it spins. Curve plus tube spans 2.24 units sideways and 1.44 upright; the divisors
+    // leave room for the 3D turn, perspective and loose dots so neither shape touches the edge.
+    const fitInfinity = Math.min(H * 0.45, W / 2.7);
+    const fitEight = Math.min(H * 0.45, W / 1.85);
     S = fitInfinity + (fitEight - fitInfinity) * spin;
     // Dots are sized for the desktop 8; scale them with the mark so a small 8 keeps the same fine grain.
     const unit = Math.min(1, Math.max(0.62, S / 300));
