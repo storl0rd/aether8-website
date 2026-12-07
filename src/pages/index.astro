@@ -138,7 +138,7 @@ const principles = [
           <h1 id="hero-title" class="hero-title">
             <span class="line"><span class="word">Intelligence</span></span>
             <span class="line"><span class="word">built</span> <span class="word">for</span> <span class="word">your</span></span>
-            <span class="line"><span class="hero-rotor hl-signal">business.</span></span>
+            <span class="line"><span class="hero-rotor text-signal">business.</span></span>
           </h1>
           <p class="hero-flow">
             <span class="hero-in">Your workflow</span>
@@ -200,7 +200,7 @@ const principles = [
     <section id="process" class="field-mark-host glow-ultra on-ultra bg-ultra py-24 text-ivory md:py-32" aria-labelledby="process-title">
       <Mark class="field-mark text-ultra-deep" id="process-mark" />
       <div class="wrap">
-        <h2 id="process-title" class="display max-w-[52rem]">Discover. Deploy. <span class="hl-signal">Run.</span></h2>
+        <h2 id="process-title" class="display max-w-[52rem]">Discover. Deploy. <span class="text-signal">Run.</span></h2>
         <p class="mt-6 max-w-[34rem] text-lg text-ivory/85">
           One team from the first conversation to production, and for as long as the system runs after that.
         </p>
@@ -305,7 +305,7 @@ const principles = [
     z-index: -1;
     pointer-events: none;
     background:
-      radial-gradient(70% 20% at 50% 80%, rgb(255 106 48 / 0.42) 0%, rgb(255 106 48 / 0) 100%),
+      radial-gradient(70% 20% at 50% 80%, rgb(255 122 69 / 0.42) 0%, rgb(255 122 69 / 0) 100%),
       linear-gradient(
         to bottom,
         rgb(31 63 209 / 0) 0%,
@@ -319,7 +319,7 @@ const principles = [
   @media (prefers-color-scheme: dark) {
     .hero::after {
       background:
-        radial-gradient(70% 22% at 50% 82%, rgb(255 90 31 / 0.35) 0%, rgb(255 90 31 / 0) 100%),
+        radial-gradient(70% 22% at 50% 82%, rgb(255 122 69 / 0.35) 0%, rgb(255 122 69 / 0) 100%),
         linear-gradient(to bottom, rgb(31 63 209 / 0) 0%, #1a2c94 35%, #111a52 62%, #0d0f24 82%, var(--color-bg) 100%);
     }
   }
@@ -350,15 +350,15 @@ const principles = [
     line-height: 1.4;
     letter-spacing: 0.2em;
     color: rgb(244 238 226 / 0.82);
-    text-shadow: 0 0 0 rgb(255 90 31 / 0), 0 0 0 rgb(244 238 226 / 0);
+    text-shadow: 0 0 0 rgb(255 122 69 / 0), 0 0 0 rgb(244 238 226 / 0);
     transition: color 900ms ease, text-shadow 900ms ease;
   }
   .loop-word.lit {
     color: var(--color-ivory);
-    text-shadow: 0 0 14px rgb(255 90 31 / 0.55), 0 0 4px rgb(244 238 226 / 0.45);
+    text-shadow: 0 0 14px rgb(255 122 69 / 0.55), 0 0 4px rgb(244 238 226 / 0.45);
   }
   @media (prefers-reduced-motion: reduce) {
-    .loop-word { transition: none; text-shadow: 0 0 10px rgb(255 90 31 / 0.3); }
+    .loop-word { transition: none; text-shadow: 0 0 10px rgb(255 122 69 / 0.3); }
   }
   .loop-top { top: 24%; }
   .loop-bottom { top: 79%; }
@@ -418,7 +418,7 @@ const principles = [
 
   const NS = 'http://www.w3.org/2000/svg';
   const IVORY = '#f4eee2';
-  const SIGNAL = '#ff5a1f';
+  const SIGNAL = '#ff7a45';
   const LOOP_SECONDS = 4.6;
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const ease = [0.23, 1, 0.32, 1] as const;
