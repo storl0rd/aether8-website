@@ -176,8 +176,8 @@ const principles = [
         <figure class="hero-figure scroll-sink" aria-hidden="true">
           <div class="bits-stage">
             <canvas class="bits-canvas"></canvas>
-            <span class="loop-word loop-top label">Intelligent<br />Systems</span>
-            <span class="loop-word loop-bottom label">Infinite<br />Possibilities</span>
+            <span class="loop-word loop-top">Intelligent <br />Systems</span>
+            <span class="loop-word loop-bottom">Infinite <br />Possibilities</span>
           </div>
         </figure>
       </div>
@@ -443,6 +443,7 @@ const principles = [
   .hero-figure { margin: 0; display: flex; justify-content: center; }
   .bits-stage { position: relative; width: 100%; height: min(78vh, 50rem); }
   .bits-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: pan-y; }
+  /* The tagline, one phrase per loop. Its size is set from the 8's scale in the script so it always fills the loop. */
   .loop-word {
     position: absolute;
     left: 50%;
@@ -450,18 +451,36 @@ const principles = [
     transform: translate(-50%, -50%);
     text-align: center;
     white-space: nowrap;
-    font-size: clamp(0.75rem, 1.05vw, 1rem);
-    line-height: 1.4;
-    letter-spacing: 0.2em;
-    color: rgb(244 238 226 / 0.82);
+    font-size: 1.5rem;
+    font-weight: 800;
+    font-stretch: 112%;
+    letter-spacing: -0.01em;
+    line-height: 1.02;
+    color: var(--color-ivory);
     pointer-events: none;
     opacity: 0;
-    transition: opacity 600ms ease, color 900ms ease, text-shadow 900ms ease;
+    transition: opacity 500ms ease;
   }
   .loop-word.shown { opacity: 1; }
-  .loop-word.lit { color: var(--color-ivory); text-shadow: 0 0 14px rgb(255 122 69 / 0.55), 0 0 4px rgb(244 238 226 / 0.45); }
+  /* Each letter carries --h (0 to 1), how strongly the passing comet lights it. */
+  .loop-word :global(.ch) {
+    position: relative;
+    display: inline-block;
+    color: color-mix(in oklab, var(--color-signal) calc(var(--h, 0) * 100%), var(--color-ivory));
+    text-shadow: 0 0 calc(var(--h, 0) * 16px) rgb(255 122 69 / calc(var(--h, 0) * 0.75));
+  }
+  /* While decoding, a letter shows a flickering 0 or 1 in its own width, so the phrase never reflows. */
+  .loop-word :global(.ch.bit) { color: transparent; text-shadow: none; }
+  .loop-word :global(.ch.bit)::after {
+    content: attr(data-b);
+    position: absolute;
+    left: 50%;
+    top: 0;
+    transform: translateX(-50%);
+    color: rgb(244 238 226 / 0.5);
+  }
   @media (prefers-reduced-motion: reduce) {
-    .loop-word { transition: none; text-shadow: 0 0 10px rgb(255 122 69 / 0.3); }
+    .loop-word { transition: none; }
     /* Gentler, not none: the finished 8 fades in rather than appearing at once. */
     .bits-canvas { animation: canvas-in 500ms ease both; }
     .hero-out :global(.w) { transition: none; opacity: 1; filter: none; transform: none; }
@@ -487,10 +506,13 @@ const principles = [
     .hero-actions { grid-area: act; }
     .hero-figure { grid-area: fig; align-self: center; }
     .bits-stage { height: clamp(15rem, 64vw, 28rem); }
-    .loop-word { font-size: 0.5625rem; letter-spacing: 0.12em; line-height: 1.3; }
   }
   @media (max-width: 639px) {
-    .loop-word { display: none; }
+    /* The loops are too small to hold text on phones: the tagline sits as two lines under the 8 instead. */
+    .bits-stage { display: flex; flex-direction: column; justify-content: flex-end; align-items: center; }
+    .bits-canvas { height: calc(100% - 2.6rem); }
+    .loop-word { position: static; transform: none; font-size: 0.6875rem !important; font-stretch: 100%; line-height: 1.3; }
+    .loop-word :global(br) { display: none; }
     .hero-actions .btn { flex: 1 1 100%; }
   }
 
@@ -629,10 +651,12 @@ const principles = [
   }
 </style>
 
+
 <script>
   import { animate } from 'motion/mini';
   import { inView, stagger } from 'motion';
   import { createBits8 } from '../scripts/bits8';
+  import { createTagline } from '../scripts/tagline';
 
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const small = window.matchMedia('(max-width: 1023px)').matches;
@@ -657,22 +681,24 @@ const principles = [
 
   if (canvas && stage && loopTop && loopBottom && rotor && flowEl && inEl && outEl) {
     // The 8: scattered bits gather into infinity, spin into the mark, then flow along it.
+    const tagline = createTagline(loopTop, loopBottom, reduce);
     const bits = createBits8(canvas, {
       reduce,
       count: small ? 3000 : 5400,
-      onHalf: (upper) => {
-        loopTop.classList.toggle('lit', upper);
-        loopBottom.classList.toggle('lit', !upper);
-      },
-      onLabels: (a, b) => {
+      onComet: (u) => tagline.comet(u),
+      onLabels: (a, b, S) => {
+        // Each phrase sits in its loop, sized from the 8's scale (about 28px on a 1440x900 screen).
+        const size = `${Math.max(13, S * 0.095)}px`;
         loopTop.style.left = `${a.x}px`;
         loopTop.style.top = `${a.y}px`;
+        loopTop.style.fontSize = size;
         loopBottom.style.left = `${b.x}px`;
         loopBottom.style.top = `${b.y}px`;
+        loopBottom.style.fontSize = size;
       },
     });
-    const showLabels = () => { loopTop.classList.add('shown'); loopBottom.classList.add('shown'); };
-    if (reduce) showLabels(); else setTimeout(showLabels, 3400);
+    // The tagline decodes from bits while the 8 gathers, so the words and the mark assemble together.
+    if (reduce) tagline.show(); else setTimeout(() => tagline.show(), 1500);
     new IntersectionObserver((entries) => {
       entries.forEach((e) => (e.isIntersecting ? bits.play() : bits.stop()));
     }).observe(stage);

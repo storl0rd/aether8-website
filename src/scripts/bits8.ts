@@ -20,7 +20,10 @@ export type Bits8Options = {
   reduce: boolean;
   count: number;
   onHalf?: (upper: boolean) => void;
-  onLabels?: (top: { x: number; y: number }, bottom: { x: number; y: number }) => void;
+  // Loop centres in canvas pixels, plus the current scale S (canvas pixels per curve unit).
+  onLabels?: (top: { x: number; y: number }, bottom: { x: number; y: number }, scale: number) => void;
+  // Comet position along the curve (radians, 0 to 2 pi), every live frame.
+  onComet?: (u: number) => void;
 };
 
 const IVORY = '244, 238, 226';
@@ -242,6 +245,7 @@ export function createBits8(canvas: HTMLCanvasElement, opts: Bits8Options) {
     }
 
     if (live) {
+      opts.onComet?.(cometU);
       const upper = Math.cos(cometU) > 0;
       if (upper !== lastHalf) {
         lastHalf = upper;
@@ -251,7 +255,7 @@ export function createBits8(canvas: HTMLCanvasElement, opts: Bits8Options) {
     if (opts.onLabels) {
       const a = project(-0.6, 0, 0, rz, ry);
       const b = project(0.62, 0, 0, rz, ry);
-      opts.onLabels(a.y < b.y ? a : b, a.y < b.y ? b : a);
+      opts.onLabels(a.y < b.y ? a : b, a.y < b.y ? b : a, S);
     }
   }
 
