@@ -1,0 +1,105 @@
+---
+import Logo from './Logo.astro';
+
+interface NavLink { label: string; href: string }
+interface Props {
+  links?: NavLink[];
+  cta?: NavLink;
+  current?: string;
+}
+
+const {
+  links = [
+    { label: 'Services', href: '/#services' },
+    { label: 'How we work', href: '/#process' },
+    { label: 'Products', href: '/#products' },
+    { label: 'About', href: '/about/' },
+  ],
+  cta = { label: 'Talk to Us', href: 'mailto:hello@aether8.ai?subject=Talk%20to%20Aether8' },
+  current = '',
+} = Astro.props;
+---
+
+<header class="site-nav sticky top-0 z-50 bg-bg">
+  <div class="wrap flex h-[4.5rem] items-center justify-between gap-6">
+    <a href="/" class="logo-link shrink-0" aria-label="Aether8 home">
+      <Logo class="h-8 w-auto sm:h-9" />
+    </a>
+
+    <nav class="hidden items-center gap-8 md:flex" aria-label="Primary">
+      {links.map((l) => (
+        <a
+          href={l.href}
+          class="nav-link label text-ink-soft hover:text-fg"
+          aria-current={current === l.href ? 'page' : undefined}
+        >{l.label}</a>
+      ))}
+      <a href={cta.href} class="btn btn-sm">{cta.label}</a>
+    </nav>
+
+    <button
+      class="nav-toggle label flex h-10 items-center px-1 text-fg md:hidden"
+      aria-expanded="false"
+      aria-controls="mobile-nav"
+      type="button"
+    >Menu</button>
+  </div>
+
+  <div id="mobile-nav" class="mobile-nav border-t border-rule md:hidden" hidden>
+    <nav class="wrap flex flex-col py-4" aria-label="Mobile">
+      {links.map((l) => (
+        <a href={l.href} class="mobile-link border-b border-rule py-4 text-xl font-bold [font-stretch:115%]">{l.label}</a>
+      ))}
+      <a href={cta.href} class="btn mt-6">{cta.label}</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-nav {
+    box-shadow: 0 1px 0 0 var(--color-rule);
+  }
+  .logo-link {
+    --logo-word: var(--color-fg);
+    --logo-mark: var(--color-link);
+  }
+  .nav-link {
+    position: relative;
+    transition: color 200ms ease;
+  }
+  .nav-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -0.45rem;
+    height: 2px;
+    background: var(--color-link);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 240ms var(--ease-out-strong);
+  }
+  .nav-link:hover::after,
+  .nav-link[aria-current='page']::after {
+    transform: scaleX(1);
+  }
+  .nav-link[aria-current='page'] {
+    color: var(--color-fg);
+  }
+</style>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('.nav-toggle');
+  const panel = document.getElementById('mobile-nav');
+  const setOpen = (open: boolean) => {
+    if (!toggle || !panel) return;
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.textContent = open ? 'Close' : 'Menu';
+    panel.hidden = !open;
+  };
+  toggle?.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
+  panel?.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') setOpen(false);
+  });
+</script>

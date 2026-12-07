@@ -1,7 +1,126 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import SiteNav from '../components/SiteNav.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import Mark from '../components/Mark.astro';
+import Arrow from '../components/Arrow.astro';
+import CloseCta from '../components/CloseCta.astro';
+import SampleTable from '../components/SampleTable.astro';
 
-const year = new Date().getFullYear();
+const groups = [
+  {
+    title: 'Redesign and build',
+    services: [
+      {
+        name: 'AI Process Engineering',
+        body: "Most operational processes were designed before AI existed, so bolting AI onto them only automates the inefficiency. We map how work really flows, redesign the process so people and AI each do what they do best, and set clear handoffs and ownership before anything is automated.",
+        tags: ['Process mapping', 'Workflow redesign', 'Human-in-the-loop design'],
+      },
+      {
+        name: 'AI Workflow Automation',
+        body: 'Remove the manual work slowing your team down. We design agentic workflows that handle data entry, approvals, reporting and cross-system coordination, end to end. Every step is auditable.',
+        tags: ['Custom build', 'Process automation', 'AI integration'],
+      },
+      {
+        name: 'Forward-Deployed Engineering',
+        body: 'We embed with your team, learn how the work actually gets done, and ship working AI into it. No outsourcing, no handoff risk.',
+        tags: ['Embedded delivery', 'Rapid deployment'],
+      },
+    ],
+  },
+  {
+    title: 'Grow',
+    services: [
+      {
+        name: 'Social Media Automation',
+        body: 'A consistent brand voice across LinkedIn, Instagram and beyond. Content drafted with AI in your voice, reviewed by you, scheduled automatically.',
+        tags: ['Content systems', 'Scheduling'],
+      },
+      {
+        name: 'Marketing and Lead Gen',
+        body: 'Email campaigns, lead nurturing sequences and funnel analytics that keep running without someone babysitting them.',
+        tags: ['Campaigns', 'Nurture', 'Analytics'],
+      },
+    ],
+  },
+  {
+    title: 'Enable and protect',
+    services: [
+      {
+        name: 'AI Enablement and Training',
+        body: 'Turn your team into confident AI operators with practical workshops, adoption playbooks and strategy sessions.',
+        tags: ['Workshops', 'Adoption strategy'],
+      },
+      {
+        name: 'Security, Reliability and Observability',
+        body: 'Production AI with guardrails built in: audit trails, human review for edge cases, and SRE-grade monitoring that keeps every system honest.',
+        tags: ['Audit trails', 'SRE-grade'],
+      },
+    ],
+  },
+];
+
+const products = [
+  {
+    name: 'Pursuit', status: 'Live', open: false,
+    line: 'The AI research agent your SDRs wish they had. Less research, more selling.',
+    bullets: ['AI prospect research and scoring', 'Personalised outreach drafts at scale', 'CRM-ready export in one click'],
+    cta: 'Explore Pursuit', href: '/pursuit/', panel: 'panel-ultra',
+    table: { title: 'Pursuit / Scored accounts', columns: ['Account', 'Signal', 'Fit'], bars: true, rows: [
+      { cells: ['Harbourline Freight', 'Hiring three SDRs', '92'] },
+      { cells: ['Maple Ridge Dental Group', 'Opened a new location', '88'] },
+      { cells: ['Kestrel Software', 'Raised a Series A', '81'] },
+      { cells: ['Northgate Printing', 'No recent signal', '38'], muted: true },
+    ] },
+  },
+  {
+    name: 'Showwalker', status: 'Early access', open: true,
+    line: 'Turn any tradeshow exhibitor list into a scored, qualified pipeline. Minutes, not days.',
+    bullets: ['Research and score every exhibitor', 'Custom keyword scoring model', 'One-click CRM push'],
+    cta: 'Request Access', href: '/showwalker/', panel: 'panel-ink',
+    table: { title: 'Showwalker / Exhibitor run', columns: ['Exhibitor', 'Booth', 'Score'], bars: true, note: 'Illustrative sample. Not a real show or real exhibitors.', rows: [
+      { cells: ['Corvid Sensors', '1214', '94'] },
+      { cells: ['Lakeshore Packaging', '0877', '86'] },
+      { cells: ['Tundra Robotics', '2031', '79'] },
+      { cells: ['Pinecrest Supply', '0412', '41'], muted: true },
+    ] },
+  },
+  {
+    name: 'Scrnr', status: 'Early access', open: true,
+    line: 'Stop paying people to call contacts who moved on years ago. AI contact hygiene and pre-screening.',
+    bullets: ['Contact verification at scale', 'Intelligent pre-screening flows', 'CRM-ready lead routing'],
+    cta: 'Join Waitlist', href: '/scrnr/', panel: 'panel-warm',
+    table: { title: 'Scrnr / Contact queue', columns: ['Contact', 'Check', 'Route'], bars: false, note: 'Illustrative sample. Not real contacts.', rows: [
+      { cells: ['J. Moreau', 'Phone verified, pre-screen passed', 'Calendar'] },
+      { cells: ['R. Chen', 'Address changed', 'Nurture'] },
+      { cells: ['A. Singh', 'Email bounced, number disconnected', 'Suppress'], muted: true },
+    ] },
+  },
+];
+
+const talkAbout = (name: string) => `mailto:hello@aether8.ai?subject=${encodeURIComponent(`Talk to Aether8 about ${name}`)}`;
+
+const steps = [
+  {
+    name: 'Discover',
+    body: 'We start with your actual workflow: where the hours go, what data you have, and what a good outcome looks like. We redesign the process for AI first, so you get a scoped plan with a measurable target.',
+  },
+  {
+    name: 'Deploy',
+    body: 'We embed with your team and build the system around your CRM, your data and your process. Guardrails, audit trails and observability are there from day one.',
+  },
+  {
+    name: 'Run',
+    body: 'Every deployment includes a support window. Most clients move to an operating retainer where we run, tune and evolve the system as the business grows.',
+  },
+];
+
+const principles = [
+  { name: 'Any industry', body: 'Sales, operations, finance, HR, logistics. If people are doing repetitive work, a well-built system can take it on.' },
+  { name: 'No AI team required', body: 'We handle architecture, deployment and maintenance. You get the outcome without building an internal AI practice.' },
+  { name: 'Built to fail safely', body: 'Systems surface ambiguity for human review rather than guessing, so they stay reliable when things go sideways.' },
+  { name: 'Transparent by design', body: 'Every decision is logged and traceable. You always know what the system did, why, and how to adjust it.' },
+];
 ---
 
 <Layout
@@ -9,568 +128,411 @@ const year = new Date().getFullYear();
   description="Forward-deployed agentic AI engineering for SMBs in London, Ontario and across Canada. Custom AI solutions, workflow automation, and SRE-grade reliability."
   ogImage="/og-home.png"
 >
+  <SiteNav />
 
-  <!-- ── Navigation ─────────────────────────────────────────────────────────── -->
-  <header id="nav" class="fixed top-0 inset-x-0 z-50 transition-all duration-500">
-    <div class="max-w-6xl mx-auto px-6">
-      <nav class="flex items-center justify-between h-16">
-        <a href="/" class="flex items-center gap-2 cursor-pointer">
-          <span class="text-[13px] font-semibold tracking-[0.25em] uppercase text-white/90" style="font-family: var(--font-display)">
-            AETHER<span class="text-[var(--color-accent)]">8</span><span class="text-white/30">.ai</span>
-          </span>
-        </a>
-        <div class="hidden md:flex items-center gap-1">
-          <a href="#services" class="px-4 py-2 text-[11px] text-slate-400 tracking-[0.2em] uppercase hover:text-white transition-colors duration-250 cursor-pointer">Services</a>
-          <a href="#products" class="px-4 py-2 text-[11px] text-slate-400 tracking-[0.2em] uppercase hover:text-white transition-colors duration-250 cursor-pointer">Products</a>
-          <a href="/about/" class="px-4 py-2 text-[11px] text-slate-400 tracking-[0.2em] uppercase hover:text-white transition-colors duration-250 cursor-pointer">About</a>
-          <a
-            href="mailto:hello@aether8.ai"
-            class="ml-4 text-[11px] tracking-[0.15em] uppercase border border-white/10 text-white/80 px-5 py-2 rounded-full hover:border-[var(--color-accent)]/40 hover:text-[var(--color-accent)] hover:bg-[var(--color-accent)]/5 transition-all duration-250 cursor-pointer"
-          >Talk to Us</a>
-        </div>
-        <!-- Mobile hamburger -->
-        <button id="mobile-toggle" class="md:hidden flex flex-col gap-[5px] p-2 cursor-pointer" aria-label="Toggle menu">
-          <span class="block w-5 h-[1.5px] bg-white/70 transition-all duration-300 origin-center" id="bar1"></span>
-          <span class="block w-5 h-[1.5px] bg-white/70 transition-all duration-300" id="bar2"></span>
-          <span class="block w-5 h-[1.5px] bg-white/70 transition-all duration-300 origin-center" id="bar3"></span>
-        </button>
-      </nav>
-    </div>
-    <!-- Mobile menu panel -->
-    <div id="mobile-menu" class="md:hidden overflow-hidden max-h-0 transition-all duration-400 ease-in-out">
-      <div class="max-w-6xl mx-auto px-6 py-4 flex flex-col gap-3 border-t border-white/[0.04]">
-        <a href="#services" class="mobile-nav-link text-[12px] text-slate-400 tracking-[0.2em] uppercase py-2 hover:text-white transition-colors duration-300">Services</a>
-        <a href="#products" class="mobile-nav-link text-[12px] text-slate-400 tracking-[0.2em] uppercase py-2 hover:text-white transition-colors duration-300">Products</a>
-        <a href="/about/" class="mobile-nav-link text-[12px] text-slate-400 tracking-[0.2em] uppercase py-2 hover:text-white transition-colors duration-300">About</a>
-        <a href="mailto:hello@aether8.ai" class="mobile-nav-link text-[12px] text-[var(--color-accent)] tracking-[0.15em] uppercase py-2 transition-colors duration-300">Talk to Us</a>
-      </div>
-    </div>
-  </header>
-
-  <!-- ── Hero (Asymmetric Split) ─────────────────────────────────────────────── -->
-  <section class="min-h-[100dvh] flex items-center px-6 pt-16 relative overflow-hidden">
-
-    <!-- Ambient lighting -->
-    <div class="absolute inset-0 pointer-events-none" aria-hidden="true">
-      <div class="absolute top-1/4 left-1/4 w-[700px] h-[500px] bg-[var(--color-accent)]/[0.028] rounded-full blur-[180px]"></div>
-      <div class="absolute bottom-1/4 right-1/4 w-[500px] h-[400px] bg-[var(--color-purple)]/[0.02] rounded-full blur-[180px]"></div>
-    </div>
-
-    <!-- Radial vignette -->
-    <div class="absolute inset-0 pointer-events-none" aria-hidden="true" style="background: radial-gradient(ellipse 80% 70% at 50% 50%, transparent 30%, #06060e 100%);"></div>
-
-    <div class="relative z-10 max-w-6xl mx-auto w-full">
-      <div class="grid md:grid-cols-2 gap-12 lg:gap-20 items-center min-h-[calc(100dvh-4rem)] py-16">
-
-        <!-- Left: Content -->
-        <div class="flex flex-col gap-7 hero-content">
-
-          <h1 class="hero-headline text-[clamp(2rem,4.5vw,3.5rem)] font-bold leading-[1.2] tracking-tight text-white">
-            AI Built for<br/>
-            <span class="gradient-text">Your Business.</span><br/>
-            Not Borrowed From<br/>
-            Someone Else's.
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero on-ultra bg-ultra text-ivory" aria-labelledby="hero-title">
+      <div class="wrap hero-grid">
+        <div class="scroll-away">
+          <h1 id="hero-title" class="hero-title">
+            <span class="line"><span class="word">Intelligence</span></span>
+            <span class="line"><span class="word">built</span> <span class="word">for</span> <span class="word">your</span></span>
+            <span class="line"><span class="hero-rotor hl-signal">business.</span></span>
           </h1>
-
-          <p class="hero-desc text-slate-400 max-w-md leading-relaxed text-[clamp(0.95rem,1.3vw,1.05rem)]">
-            We embed with your team, design tailored AI solutions, and keep them running with production-grade reliability. No generic tools. No black boxes.
+          <p class="hero-flow">
+            <span class="hero-in">Your workflow</span>
+            <span class="hero-arrow" aria-hidden="true"><Arrow /></span>
+            <span class="hero-out">Handled, measured, logged</span>
           </p>
-
-          <div class="hero-ctas flex flex-col sm:flex-row gap-4 items-start">
-            <a
-              href="mailto:hello@aether8.ai"
-              class="cta-primary group relative inline-flex items-center gap-2.5 bg-white text-[#06060e] font-semibold px-8 py-3.5 rounded-full text-sm tracking-wide overflow-hidden cursor-pointer transition-all duration-300 hover:shadow-[0_0_40px_rgba(0,212,255,0.3)] active:scale-[0.97]"
-            >
-              <span class="relative z-10">Start a Project</span>
-              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="relative z-10 group-hover:translate-x-1 transition-transform duration-200"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-            </a>
-            <a href="#services" class="inline-flex items-center gap-2 text-slate-500 hover:text-slate-300 transition-colors text-xs tracking-[0.2em] uppercase cursor-pointer py-3.5">
-              Explore Services
-              <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
-            </a>
-          </div>
-
-          <!-- Status badge -->
-          <div class="hero-badge flex items-center gap-2.5 text-[11px] text-slate-600 tracking-[0.15em] uppercase">
-            <span class="glow-dot"></span>
-            Accepting New Clients · Serving Businesses Across Canada
+          <p class="hero-sub">We redesign the process, build the AI system around how your team actually works, and keep it running in production.</p>
+          <div class="hero-actions">
+            <a href="mailto:hello@aether8.ai?subject=Talk%20to%20Aether8" class="btn btn-invert">Talk to Us<Arrow /></a>
+            <a href="#process" class="btn btn-line-invert">How we work</a>
           </div>
         </div>
-
-        <!-- Right: Animated Logo -->
-        <div class="hero-logo-col flex flex-col items-center justify-center md:justify-end gap-5">
-          <div class="logo-wrapper">
-            <div class="logo-glow"></div>
-            <div class="logo-ring logo-ring--outer"></div>
-            <div class="logo-ring logo-ring--inner"></div>
-            <span class="particle p1"></span>
-            <span class="particle p2"></span>
-            <span class="particle p3"></span>
-            <span class="particle p4"></span>
-            <span class="particle p5"></span>
-            <span class="particle p6"></span>
-            <img
-              src="/logofinal-transparent.png"
-              alt="Aether8 AI Consulting - AI consultants in London, Ontario"
-              class="hero-logo-img select-none"
-            />
+        <figure class="hero-figure scroll-sink" aria-hidden="true">
+          <div class="hero-loop">
+            <Mark class="hero-mark" draw id="hero-mark" />
+            <svg class="hero-fx" viewBox="0 0 68.2 105" aria-hidden="true"></svg>
+            <span class="loop-word loop-top label">Intelligent<br />Systems</span>
+            <span class="loop-word loop-bottom label">Infinite<br />Possibilities</span>
           </div>
-          <p class="hero-tagline text-[11px] tracking-[0.28em] uppercase text-slate-500 text-center select-none">
-            Intelligent Systems, Infinite Possibilities
+
+        </figure>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services" class="py-24 md:py-32" aria-labelledby="services-title">
+      <div class="wrap grid-12 gap-y-12">
+        <div class="col-span-12 lg:col-span-4">
+          <div class="lg:sticky lg:top-28">
+            <h2 id="services-title" class="headline">Everything your business needs to run on AI.</h2>
+            <p class="mt-6 max-w-[30rem] text-ink-soft">Seven practices, one team. Every engagement is scoped to your workflow, your data and your stack.</p>
+          </div>
+        </div>
+        <div class="col-span-12 space-y-14 lg:col-span-8">
+          {groups.map((g) => (
+            <div class="sr">
+              <h3 class="label border-b-2 border-fg pb-3 text-link">{g.title}</h3>
+              <ul>
+                {g.services.map((sv) => (
+                  <li class="border-b border-rule">
+                    <a class="service-row group grid gap-x-8 gap-y-3 py-8 md:grid-cols-[minmax(0,17rem)_1fr_auto]" href={talkAbout(sv.name)}>
+                      <h4 class="text-2xl font-extrabold leading-tight [font-stretch:112%] md:text-[1.7rem]">{sv.name}</h4>
+                      <div>
+                        <p class="max-w-[38rem] text-ink-soft">{sv.body}</p>
+                        <p class="label mt-4 text-ink-mute">{sv.tags.join(' / ')}</p>
+                      </div>
+                      <span class="service-cta label hidden items-center gap-2 self-start pt-2 text-link md:flex">Talk to Us <Arrow /></span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- How we work -->
+    <section id="process" class="field-mark-host glow-ultra on-ultra bg-ultra py-24 text-ivory md:py-32" aria-labelledby="process-title">
+      <Mark class="field-mark text-ultra-deep" id="process-mark" />
+      <div class="wrap">
+        <h2 id="process-title" class="display max-w-[52rem]">Discover. Deploy. <span class="hl-signal">Run.</span></h2>
+        <p class="mt-6 max-w-[34rem] text-lg text-ivory/85">
+          One team from the first conversation to production, and for as long as the system runs after that.
+        </p>
+        <ol class="steps mt-20 grid gap-12 md:grid-cols-3 md:gap-8">
+          {steps.map((s) => (
+            <li>
+              <h3 class="text-3xl [font-stretch:118%]">{s.name}</h3>
+              <p class="mt-4 max-w-[24rem] text-ivory/85">{s.body}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <!-- Products -->
+    <section id="products" class="py-24 md:py-32" aria-labelledby="products-title">
+      <div class="wrap">
+        <h2 id="products-title" class="headline max-w-[44rem]">Find, win and keep the right customers.</h2>
+        <p class="mt-6 max-w-[38rem] text-ink-soft">
+          Three platforms across one customer lifecycle. Each is deployed and configured for your business, not handed over as a fixed tool.
+        </p>
+
+        <div class="mt-16 space-y-6">
+          {products.map((pr, i) => (
+            <article class:list={['prod-row sr grid border border-rule bg-card lg:grid-cols-2', { 'prod-flip': i % 2 === 1 }]}>
+              <div class="prod-copy flex flex-col justify-center p-8 sm:p-12">
+                <h3 class="text-3xl [font-stretch:122%] sm:text-4xl">{pr.name}</h3>
+                <p class:list={['status label mt-4 text-fg', { 'status-open': pr.open }]}>{pr.status}</p>
+                <p class="mt-5 max-w-[30rem] text-lg leading-snug">{pr.line}</p>
+                <ul class="list-square mt-6 space-y-2 text-ink-soft">
+                  {pr.bullets.map((b) => <li>{b}</li>)}
+                </ul>
+                <a href={pr.href} class="link-arrow mt-8 self-start text-link">{pr.cta} <span aria-hidden="true">&rarr;</span></a>
+              </div>
+              <div class:list={['panel', pr.panel]} aria-hidden="true">
+                <span class="cross"></span><span class="cross"></span><span class="cross"></span><span class="cross"></span>
+                <div class="tilt-in">
+                  <SampleTable title={pr.table.title} columns={pr.table.columns} rows={pr.table.rows} bars={pr.table.bars} note={pr.table.note} />
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Aether8 -->
+    <section id="about" class="bg-mist py-24 md:py-32" aria-labelledby="about-title">
+      <div class="wrap grid-12 gap-y-14">
+        <div class="col-span-12 lg:col-span-5">
+          <h2 id="about-title" class="headline">Built for SMBs. Built to last.</h2>
+          <p class="mt-6 max-w-[34rem] text-ink-soft">
+            AI adoption is hard for small and mid-sized businesses. Most tools are built for enterprises or need a team you don't have. We act as your on-demand AI team, from London, Ontario to anywhere in Canada, and handle the complexity so you don't have to.
           </p>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ── Divider ── -->
-  <div class="accent-line max-w-6xl mx-auto"></div>
-
-  <!-- ── Services (Bento Grid) ──────────────────────────────────────────────── -->
-  <section id="services" class="py-28 px-6 relative">
-    <div class="max-w-6xl mx-auto">
-
-      <div class="mb-16 reveal">
-        <p class="text-[var(--color-accent)]/70 text-[11px] tracking-[0.35em] uppercase mb-4 font-medium">What We Do</p>
-        <h2 class="text-3xl md:text-[2.6rem] font-bold tracking-tight leading-tight">
-          Everything your business needs<br class="hidden lg:block" /> to run on AI.
-        </h2>
-      </div>
-
-      <!-- Bento: Row 1 — Featured (2/3) + Stacked pair (1/3) -->
-      <div class="grid md:grid-cols-3 gap-4 mb-4">
-
-        <!-- Featured: AI Workflow Automation -->
-        <div class="glass-card-featured md:col-span-2 p-10 rounded-2xl reveal group cursor-default">
-          <div class="service-icon bg-[var(--color-accent)]/[0.1] group-hover:bg-[var(--color-accent)]/[0.18] mb-7">
-            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--color-accent)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
-          </div>
-          <h3 class="text-xl font-bold mb-3 text-white">AI Workflow Automation</h3>
-          <p class="text-slate-400 text-[15px] leading-relaxed max-w-lg mb-7">
-            Eliminate the manual work bottlenecking your team. We design agentic workflows that handle data entry, approvals, reporting, and cross-system coordination - end to end. Every process, fully auditable.
+          <p class="mt-4 max-w-[34rem] text-ink-soft">
+            We come from infrastructure and site reliability engineering, where systems failing in production has real consequences. That standard carries into every deployment.
           </p>
-          <div class="flex flex-wrap gap-2">
-            <span class="text-[10px] text-[var(--color-accent)]/60 tracking-[0.15em] uppercase border border-[var(--color-accent)]/12 px-3 py-1.5 rounded-full">Custom Build</span>
-            <span class="text-[10px] text-[var(--color-accent)]/60 tracking-[0.15em] uppercase border border-[var(--color-accent)]/12 px-3 py-1.5 rounded-full">Process Automation</span>
-            <span class="text-[10px] text-[var(--color-accent)]/60 tracking-[0.15em] uppercase border border-[var(--color-accent)]/12 px-3 py-1.5 rounded-full">AI Integration</span>
-          </div>
+          <a href="/about/" class="link-arrow mt-8 text-link">Read our story <span aria-hidden="true">&rarr;</span></a>
         </div>
-
-        <!-- Stacked pair: Social Media + Marketing -->
-        <div class="flex flex-col gap-4">
-
-          <!-- Social Media Automation -->
-          <div class="glass-card p-7 rounded-2xl flex-1 reveal group cursor-default">
-            <div class="service-icon bg-[#f97316]/[0.1] group-hover:bg-[#f97316]/[0.18] mb-5">
-              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#f97316" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        <div class="col-span-12 grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:col-span-6 lg:col-start-7">
+          {principles.map((p) => (
+            <div class="sr border-t-2 border-fg pt-5">
+              <h3 class="text-xl [font-stretch:112%]">{p.name}</h3>
+              <p class="mt-3 text-ink-soft">{p.body}</p>
             </div>
-            <h3 class="text-base font-bold mb-2 text-white">Social Media Automation</h3>
-            <p class="text-slate-500 text-[13.5px] leading-relaxed">Consistent brand voice across LinkedIn, Instagram, and beyond. AI-generated content, scheduled automatically.</p>
-          </div>
-
-          <!-- Marketing & Lead Gen -->
-          <div class="glass-card p-7 rounded-2xl flex-1 reveal group cursor-default">
-            <div class="service-icon bg-[#8b5cf6]/[0.1] group-hover:bg-[#8b5cf6]/[0.18] mb-5">
-              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8b5cf6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
-            </div>
-            <h3 class="text-base font-bold mb-2 text-white">Marketing & Lead Gen</h3>
-            <p class="text-slate-500 text-[13.5px] leading-relaxed">AI email campaigns, lead nurturing sequences, and funnel analytics that run themselves.</p>
-          </div>
-
+          ))}
         </div>
       </div>
+    </section>
 
-      <!-- Bento: Row 2 — Three equal cells -->
-      <div class="grid md:grid-cols-3 gap-4">
+    <CloseCta
+      title="Let's build AI for your business."
+      body="We work with a focused number of clients each quarter. Tell us about your workflows and we'll show you what's possible."
+      status="Accepting new clients. Serving businesses across Canada."
+    />
+  </main>
 
-        <!-- Forward-Deployed Engineering -->
-        <div class="glass-card p-8 rounded-2xl reveal group cursor-default">
-          <div class="service-icon bg-[var(--color-purple)]/[0.1] group-hover:bg-[var(--color-purple)]/[0.18] mb-6">
-            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--color-purple)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M6 20v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/></svg>
-          </div>
-          <h3 class="text-base font-bold mb-3 text-white">Forward-Deployed Engineering</h3>
-          <p class="text-slate-400 text-[14px] leading-relaxed">We embed with your team, learn your operations, and ship working AI solutions fast. No outsourcing, no handoff risk.</p>
-          <div class="flex flex-wrap gap-2 mt-5">
-            <span class="text-[10px] text-[var(--color-purple)]/60 tracking-[0.15em] uppercase border border-[var(--color-purple)]/12 px-3 py-1.5 rounded-full">Embedded Delivery</span>
-            <span class="text-[10px] text-[var(--color-purple)]/60 tracking-[0.15em] uppercase border border-[var(--color-purple)]/12 px-3 py-1.5 rounded-full">Rapid Deployment</span>
-          </div>
-        </div>
-
-        <!-- AI Enablement & Training -->
-        <div class="glass-card p-8 rounded-2xl reveal group cursor-default">
-          <div class="service-icon bg-amber-500/[0.1] group-hover:bg-amber-500/[0.18] mb-6">
-            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
-          </div>
-          <h3 class="text-base font-bold mb-3 text-white">AI Enablement & Training</h3>
-          <p class="text-slate-400 text-[14px] leading-relaxed">Turn your team into AI-first operators. Practical workshops, adoption playbooks, and strategy sessions that move you from curious to capable.</p>
-          <div class="flex flex-wrap gap-2 mt-5">
-            <span class="text-[10px] text-amber-500/60 tracking-[0.15em] uppercase border border-amber-500/12 px-3 py-1.5 rounded-full">Workshops</span>
-            <span class="text-[10px] text-amber-500/60 tracking-[0.15em] uppercase border border-amber-500/12 px-3 py-1.5 rounded-full">Adoption Strategy</span>
-          </div>
-        </div>
-
-        <!-- Security, Reliability & Observability -->
-        <div class="glass-card p-8 rounded-2xl reveal group cursor-default">
-          <div class="service-icon bg-emerald-500/[0.1] group-hover:bg-emerald-500/[0.18] mb-6">
-            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-          </div>
-          <h3 class="text-base font-bold mb-3 text-white">Security, Reliability & Observability</h3>
-          <p class="text-slate-400 text-[14px] leading-relaxed">Production AI with guardrails baked in. Full audit trails, self-healing agents, and SRE-grade monitoring that keeps your systems honest.</p>
-          <div class="flex flex-wrap gap-2 mt-5">
-            <span class="text-[10px] text-emerald-500/60 tracking-[0.15em] uppercase border border-emerald-500/12 px-3 py-1.5 rounded-full">Audit Trails</span>
-            <span class="text-[10px] text-emerald-500/60 tracking-[0.15em] uppercase border border-emerald-500/12 px-3 py-1.5 rounded-full">SRE-Grade</span>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ── Divider ── -->
-  <div class="accent-line max-w-6xl mx-auto"></div>
-
-  <!-- ── Products ──────────────────────────────────────────────────────────── -->
-  <section id="products" class="py-28 px-6 relative">
-    <div class="max-w-6xl mx-auto">
-
-      <div class="mb-16 reveal">
-        <h2 class="text-3xl md:text-[2.6rem] font-bold tracking-tight">Find, win, and keep<br class="hidden sm:block" /> the right customers.</h2>
-        <p class="text-slate-400 mt-4 max-w-xl leading-relaxed text-[15px]">Three focused platforms. One customer lifecycle. Every deployment tailored to your business.</p>
-      </div>
-
-      <!-- Featured: Pursuit (horizontal card) -->
-      <div class="glass-card rounded-2xl p-10 relative overflow-hidden mb-6 reveal group">
-        <div class="absolute top-0 left-0 w-[500px] h-[250px] bg-[var(--color-accent)]/[0.04] rounded-full blur-[100px] pointer-events-none"></div>
-        <div class="grid md:grid-cols-2 gap-10 items-center relative z-10">
-          <div>
-            <div class="text-[2.2rem] font-extrabold tracking-[0.05em] gradient-text mb-3">PURSUIT</div>
-            <div class="inline-flex items-center gap-2 text-[10px] text-emerald-400/80 tracking-[0.2em] uppercase border border-emerald-400/20 bg-emerald-400/[0.05] px-3 py-1.5 rounded-full mb-5">
-              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-              Live
-            </div>
-            <p class="text-white/70 text-[16px] leading-relaxed">The AI research agent your SDRs wish they had. Less research, more selling.</p>
-          </div>
-          <div>
-            <ul class="flex flex-col gap-3 mb-8">
-              <li class="flex items-start gap-3 text-slate-400 text-[14px]">
-                <span class="w-1 h-1 rounded-full bg-[var(--color-accent)] mt-2 shrink-0 inline-block"></span>
-                AI prospect research and scoring
-              </li>
-              <li class="flex items-start gap-3 text-slate-400 text-[14px]">
-                <span class="w-1 h-1 rounded-full bg-[var(--color-accent)] mt-2 shrink-0 inline-block"></span>
-                Personalised outreach drafts at scale
-              </li>
-              <li class="flex items-start gap-3 text-slate-400 text-[14px]">
-                <span class="w-1 h-1 rounded-full bg-[var(--color-accent)] mt-2 shrink-0 inline-block"></span>
-                CRM-ready export with one click
-              </li>
-            </ul>
-            <a href="https://pursuit.aether8.ai" class="cta-primary inline-flex items-center gap-2 bg-white text-[#06060e] px-6 py-2.5 rounded-full text-[13px] font-semibold tracking-wide hover:bg-[var(--color-accent)] transition-all duration-300 active:scale-[0.97]">
-              Talk to Us
-              <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <!-- Showwalker + Scrnr (2-col grid) -->
-      <div class="grid md:grid-cols-2 gap-6">
-
-        <!-- Showwalker -->
-        <div class="glass-card rounded-2xl p-8 flex flex-col relative overflow-hidden reveal group">
-          <div class="absolute top-0 right-0 w-[300px] h-[150px] bg-[var(--color-purple)]/[0.04] rounded-full blur-[80px] pointer-events-none"></div>
-          <div class="relative z-10 flex flex-col h-full">
-            <div class="text-[2rem] font-extrabold tracking-[0.04em] mb-3" style="background: linear-gradient(135deg, #a855f7, #00d4ff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">SHOWWALKER</div>
-            <div class="inline-flex items-center gap-2 text-[10px] text-amber-400/70 tracking-[0.2em] uppercase border border-amber-400/15 bg-amber-400/[0.04] px-3 py-1.5 rounded-full mb-5 self-start">
-              <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
-              Early Access
-            </div>
-            <p class="text-white/70 text-[15px] leading-relaxed mb-5">Turn any tradeshow exhibitor list into a scored, qualified lead pipeline. Minutes, not days.</p>
-            <ul class="flex flex-col gap-2 mb-8 flex-1">
-              <li class="flex items-start gap-2 text-slate-400 text-[13px]"><span class="w-1 h-1 rounded-full bg-[var(--color-purple)] mt-1.5 shrink-0"></span>Research and score every exhibitor</li>
-              <li class="flex items-start gap-2 text-slate-400 text-[13px]"><span class="w-1 h-1 rounded-full bg-[var(--color-purple)] mt-1.5 shrink-0"></span>Custom keyword scoring model</li>
-              <li class="flex items-start gap-2 text-slate-400 text-[13px]"><span class="w-1 h-1 rounded-full bg-[var(--color-purple)] mt-1.5 shrink-0"></span>One-click CRM push</li>
-            </ul>
-            <a href="https://showwalker.aether8.ai" class="inline-flex items-center justify-center gap-2 border border-[var(--color-purple)]/30 text-white/80 px-5 py-2.5 rounded-full text-[13px] font-medium tracking-wide hover:border-[var(--color-purple)]/60 hover:text-[var(--color-purple)] hover:bg-[var(--color-purple)]/5 transition-all duration-300 active:scale-[0.97] self-start">
-              Request Access
-              <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-            </a>
-          </div>
-        </div>
-
-        <!-- Scrnr -->
-        <div class="glass-card rounded-2xl p-8 flex flex-col relative overflow-hidden reveal group">
-          <div class="absolute bottom-0 left-0 w-[300px] h-[150px] bg-emerald-500/[0.04] rounded-full blur-[80px] pointer-events-none"></div>
-          <div class="relative z-10 flex flex-col h-full">
-            <div class="text-[2rem] font-extrabold tracking-[0.04em] mb-3" style="background: linear-gradient(135deg, #34d399, #00d4ff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">SCRNR</div>
-            <div class="inline-flex items-center gap-2 text-[10px] text-amber-400/70 tracking-[0.2em] uppercase border border-amber-400/15 bg-amber-400/[0.04] px-3 py-1.5 rounded-full mb-5 self-start">
-              <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
-              Early Access
-            </div>
-            <p class="text-white/70 text-[15px] leading-relaxed mb-5">Stop paying people to call contacts who moved two years ago. AI-powered contact hygiene and pre-screening.</p>
-            <ul class="flex flex-col gap-2 mb-8 flex-1">
-              <li class="flex items-start gap-2 text-slate-400 text-[13px]"><span class="w-1 h-1 rounded-full bg-emerald-400 mt-1.5 shrink-0"></span>AI contact verification at scale</li>
-              <li class="flex items-start gap-2 text-slate-400 text-[13px]"><span class="w-1 h-1 rounded-full bg-emerald-400 mt-1.5 shrink-0"></span>Intelligent pre-screening flows</li>
-              <li class="flex items-start gap-2 text-slate-400 text-[13px]"><span class="w-1 h-1 rounded-full bg-emerald-400 mt-1.5 shrink-0"></span>CRM-ready lead routing</li>
-            </ul>
-            <a href="https://scrnr.aether8.ai" class="inline-flex items-center justify-center gap-2 border border-emerald-500/30 text-white/80 px-5 py-2.5 rounded-full text-[13px] font-medium tracking-wide hover:border-emerald-500/60 hover:text-emerald-400 hover:bg-emerald-500/5 transition-all duration-300 active:scale-[0.97] self-start">
-              Join Waitlist
-              <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-            </a>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ── Why Aether8 ────────────────────────────────────────────────────────── -->
-  <section id="about" class="py-28 px-6 relative">
-    <div class="accent-line max-w-6xl mx-auto mb-28"></div>
-    <div class="max-w-6xl mx-auto">
-
-      <!-- Stats strip -->
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mb-20 reveal">
-        <div class="stat-item">
-          <div class="text-[2.6rem] font-extrabold text-[var(--color-accent)] leading-none">0</div>
-          <div class="text-[10px] text-slate-600 mt-2 tracking-[0.2em] uppercase">Hallucinations</div>
-        </div>
-        <div class="stat-item">
-          <div class="text-[2.6rem] font-extrabold text-white leading-none">100%</div>
-          <div class="text-[10px] text-slate-600 mt-2 tracking-[0.2em] uppercase">Traceable</div>
-        </div>
-        <div class="stat-item">
-          <div class="text-[2.6rem] font-extrabold text-emerald-400 leading-none">6</div>
-          <div class="text-[10px] text-slate-600 mt-2 tracking-[0.2em] uppercase">Service Areas</div>
-        </div>
-        <div class="stat-item">
-          <div class="text-[2.6rem] font-extrabold text-[var(--color-purple)] leading-none">SRE</div>
-          <div class="text-[10px] text-slate-600 mt-2 tracking-[0.2em] uppercase">Grade Reliability</div>
-        </div>
-      </div>
-
-      <!-- Two-column: headline left, features right -->
-      <div class="grid md:grid-cols-2 gap-16 items-start">
-        <div class="reveal">
-          <h2 class="text-3xl md:text-[2.4rem] font-bold tracking-tight leading-tight mb-6">
-            Built for SMBs.<br/>Built to Last.
-          </h2>
-          <p class="text-slate-400 leading-relaxed mb-5 text-[15px]">
-            AI adoption is hard for small and medium businesses. Most tools are built for enterprises or require teams you don't have. Based in London, Ontario, we act as your <span class="text-white font-medium">on-demand AI team</span>, handling the complexity so you don't have to.
-          </p>
-          <p class="text-slate-400 leading-relaxed text-[15px]">
-            Whether you run a services firm, a logistics operation, a retail business, or anything in between - if repetitive work is slowing you down, we automate it reliably.
-          </p>
-          <a
-            href="mailto:hello@aether8.ai"
-            class="cta-primary mt-8 inline-flex items-center gap-2.5 bg-white text-[#06060e] font-semibold px-7 py-3 rounded-full text-sm tracking-wide overflow-hidden cursor-pointer transition-all duration-300 hover:shadow-[0_0_30px_rgba(0,212,255,0.25)] active:scale-[0.97]"
-          >
-            Talk to Us
-            <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-          </a>
-        </div>
-
-        <!-- Feature grid: 2x2 -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 reveal">
-          <div class="glass-card p-6 rounded-xl">
-            <div class="text-sm font-semibold text-white mb-2">Any Industry</div>
-            <div class="text-sm text-slate-500 leading-relaxed">Sales, ops, finance, HR, logistics - if people are doing repetitive work, agents do it better.</div>
-          </div>
-          <div class="glass-card p-6 rounded-xl">
-            <div class="text-sm font-semibold text-white mb-2">No AI Team Required</div>
-            <div class="text-sm text-slate-500 leading-relaxed">We handle architecture, deployment, and maintenance. You get outcomes without building an internal AI practice.</div>
-          </div>
-          <div class="glass-card p-6 rounded-xl">
-            <div class="text-sm font-semibold text-white mb-2">Self-Healing, Always-On</div>
-            <div class="text-sm text-slate-500 leading-relaxed">Agents surface ambiguity for human review rather than guessing. Systems stay reliable even when things go sideways.</div>
-          </div>
-          <div class="glass-card p-6 rounded-xl">
-            <div class="text-sm font-semibold text-white mb-2">Transparent by Design</div>
-            <div class="text-sm text-slate-500 leading-relaxed">Every decision logged and traceable. You always know what your AI is doing, why it did it, and how to adjust.</div>
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- ── Contact CTA ─────────────────────────────────────────────────────────── -->
-  <section id="contact" class="py-36 px-6 text-center relative overflow-hidden">
-    <div class="absolute inset-0 pointer-events-none" aria-hidden="true">
-      <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[400px] bg-[var(--color-accent)]/[0.025] rounded-full blur-[120px]"></div>
-    </div>
-    <div class="relative z-10 max-w-2xl mx-auto reveal">
-      <h2 class="text-4xl md:text-5xl font-bold tracking-tight mb-6 leading-tight">
-        Let's build AI for<br class="hidden sm:block" /> your business.
-      </h2>
-      <p class="text-slate-400 mb-10 leading-relaxed max-w-lg mx-auto text-[15px]">
-        We work with a focused number of clients each quarter. Tell us about your workflows and we'll show you what's possible.
-      </p>
-      <a
-        href="mailto:hello@aether8.ai"
-        class="cta-primary group inline-flex items-center gap-3 bg-white text-[#06060e] font-semibold px-10 py-4 rounded-full text-base cursor-pointer transition-all duration-300 hover:shadow-[0_0_50px_rgba(0,212,255,0.3)] active:scale-[0.98]"
-      >
-        hello@aether8.ai
-        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="group-hover:translate-x-1 transition-transform duration-200"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-      </a>
-    </div>
-  </section>
-
-  <!-- ── Footer ─────────────────────────────────────────────────────────────── -->
-  <footer class="border-t border-white/[0.04] py-10 px-6">
-    <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
-      <div class="text-[11px] text-slate-700 tracking-[0.1em]">
-        &copy; {year} Aether8 AI Consulting Inc. · London, Ontario, Canada
-      </div>
-      <a href="mailto:hello@aether8.ai" class="text-[11px] text-slate-700 hover:text-slate-400 transition-colors cursor-pointer tracking-[0.1em]">
-        hello@aether8.ai
-      </a>
-    </div>
-  </footer>
-
+  <SiteFooter />
 </Layout>
 
 <style>
-  /* ── Navigation scroll effect ── */
-  #nav {
-    backdrop-filter: blur(0px);
-    background: transparent;
-    transition: all 0.4s ease;
-  }
-  #nav.scrolled {
-    backdrop-filter: blur(16px);
-    background: rgba(6, 6, 14, 0.88);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.04);
-  }
-
-  /* ── Hero content stagger ── */
-  .hero-content .hero-headline {
-    opacity: 0;
-    animation: fade-in-up 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.4s forwards;
-  }
-  .hero-content .hero-desc {
-    opacity: 0;
-    animation: fade-in-up 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.6s forwards;
-  }
-  .hero-content .hero-ctas {
-    opacity: 0;
-    animation: fade-in-up 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.78s forwards;
-  }
-  .hero-content .hero-badge {
-    opacity: 0;
-    animation: fade-in 0.6s ease-out 1.0s forwards;
-  }
-
-  /* ── Logo wrapper ── */
-  .hero-logo-col {
-    opacity: 0;
-    animation: fade-in 0.9s ease-out 0.3s forwards;
-  }
-
-  .logo-wrapper {
-    position: relative;
+  .hero {
+    min-height: calc(100dvh - 4.5rem + 5rem);
     display: flex;
     align-items: center;
-    justify-content: center;
-  }
-
-  .logo-glow {
-    position: absolute;
-    inset: -30%;
-    background: radial-gradient(ellipse 70% 55% at 50% 50%,
-      rgba(0, 212, 255, 0.11) 0%,
-      rgba(168, 85, 247, 0.055) 45%,
-      transparent 70%);
-    border-radius: 50%;
-    animation: glow-breathe 5s ease-in-out infinite;
-    pointer-events: none;
-    z-index: 0;
-  }
-
-  .logo-ring {
-    position: absolute;
-    border-radius: 50%;
-    pointer-events: none;
-    z-index: 0;
-  }
-  .logo-ring--outer {
-    inset: -18%;
-    border: 1px dashed rgba(0, 212, 255, 0.09);
-    animation: ring-spin-cw 24s linear infinite;
-  }
-  .logo-ring--inner {
-    inset: -8%;
-    border: 1px solid rgba(168, 85, 247, 0.06);
-    animation: ring-spin-ccw 16s linear infinite;
-  }
-
-  .particle {
-    position: absolute;
-    border-radius: 50%;
-    pointer-events: none;
-    z-index: 0;
-  }
-  .p1 { width: 2px; height: 2px; background: var(--color-accent); top: 10%;  left: 8%;  animation: float-particle 6s ease-in-out 0s    infinite; box-shadow: 0 0 4px var(--color-accent); }
-  .p2 { width: 2px; height: 2px; background: var(--color-purple); top: 20%;  right: 6%; animation: float-particle 7s ease-in-out 1.2s  infinite; box-shadow: 0 0 4px var(--color-purple); }
-  .p3 { width: 3px; height: 3px; background: var(--color-accent); bottom: 15%; left: 12%; animation: float-particle 8s ease-in-out 0.6s  infinite; box-shadow: 0 0 6px var(--color-accent); }
-  .p4 { width: 2px; height: 2px; background: var(--color-purple); bottom: 25%; right: 10%; animation: float-particle 6.5s ease-in-out 2s  infinite; box-shadow: 0 0 4px var(--color-purple); }
-  .p5 { width: 2px; height: 2px; background: var(--color-accent); top: 50%;  left: 3%;  animation: float-particle 9s ease-in-out 0.4s  infinite; box-shadow: 0 0 4px var(--color-accent); }
-  .p6 { width: 2px; height: 2px; background: var(--color-purple); top: 60%;  right: 4%; animation: float-particle 7.5s ease-in-out 1.8s infinite; box-shadow: 0 0 4px var(--color-purple); }
-
-  .hero-logo-img {
+    overflow: hidden;
     position: relative;
-    z-index: 1;
-    width: clamp(220px, 36vw, 420px);
-    height: auto;
-    animation: logo-shimmer 5s ease-in-out 1.2s infinite;
-    filter: drop-shadow(0 0 25px rgba(0, 212, 255, 0.18));
+    isolation: isolate;
+    background:
+      radial-gradient(75% 55% at 0% -10%, rgb(11 18 64 / 0.55) 0%, transparent 60%),
+      var(--color-ultra);
+  }
+  /* Soft horizon: ultramarine lightens through its own tints into ivory, then a warm Signal glow
+     sits only on the pale part, so blue and orange never blend into pink. Fixed height keeps the 8 on solid blue. */
+  .hero::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 16rem;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(70% 20% at 50% 80%, rgb(255 106 48 / 0.42) 0%, rgb(255 106 48 / 0) 100%),
+      linear-gradient(
+        to bottom,
+        rgb(31 63 209 / 0) 0%,
+        #4d6ae6 30%,
+        #9fb2f2 52%,
+        #dcdfef 68%,
+        #f1ece4 78%,
+        var(--color-bg) 100%
+      );
+  }
+  @media (prefers-color-scheme: dark) {
+    .hero::after {
+      background:
+        radial-gradient(70% 22% at 50% 82%, rgb(255 90 31 / 0.35) 0%, rgb(255 90 31 / 0) 100%),
+        linear-gradient(to bottom, rgb(31 63 209 / 0) 0%, #1a2c94 35%, #111a52 62%, #0d0f24 82%, var(--color-bg) 100%);
+    }
+  }
+  .hero-grid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: 3rem; align-items: center; padding-block: 3rem 9rem; }
+  .hero-title { font-size: clamp(2.4rem, 5.3vw, 5.6rem); line-height: 0.95; letter-spacing: -0.04em; font-stretch: 118%; }
+  .hero-title .line { display: block; overflow: hidden; padding-bottom: 0.1em; }
+  .hero-title .word, .hero-rotor { display: inline-block; }
+  .hero-flow { margin-top: 1.75rem; display: flex; align-items: center; flex-wrap: wrap; gap: 0.6rem 0.85rem; min-height: 1.6em; font-size: 1.05rem; font-weight: 600; font-stretch: 106%; }
+  .hero-in, .hero-out { display: inline-block; }
+  .hero-arrow { display: inline-flex; color: rgb(244 238 226 / 0.6); }
+  .hero-out { position: relative; padding-left: 1.05rem; color: rgb(244 238 226 / 0.5); transition: color 300ms ease; }
+  .hero-out::before { content: ""; position: absolute; left: 0; top: 50%; width: 8px; height: 8px; margin-top: -4px; background: rgb(244 238 226 / 0.35); transition: background-color 300ms ease; }
+  .hero-flow.done .hero-out { color: var(--color-ivory); }
+  .hero-flow.done .hero-out::before { background: var(--color-signal); }
+  .hero-sub { margin-top: 1.5rem; max-width: 32rem; font-size: 1.125rem; color: rgb(244 238 226 / 0.85); }
+  .hero-actions { margin-top: 2.25rem; display: flex; flex-wrap: wrap; gap: 0.75rem; }
+  .hero-figure { margin: 0; display: flex; flex-direction: column; align-items: center; }
+  .hero-loop { position: relative; height: min(74vh, 47rem); aspect-ratio: 68.2 / 105; }
+  .hero-loop :global(svg) { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .hero-loop :global(.hero-mark) { color: var(--color-ultra-deep); }
+  .loop-word {
+    position: absolute;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    white-space: nowrap;
+    font-size: clamp(0.75rem, 1.15vw, 1.05rem);
+    line-height: 1.4;
+    letter-spacing: 0.2em;
+    color: rgb(244 238 226 / 0.82);
+    text-shadow: 0 0 0 rgb(255 90 31 / 0), 0 0 0 rgb(244 238 226 / 0);
+    transition: color 900ms ease, text-shadow 900ms ease;
+  }
+  .loop-word.lit {
+    color: var(--color-ivory);
+    text-shadow: 0 0 14px rgb(255 90 31 / 0.55), 0 0 4px rgb(244 238 226 / 0.45);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .loop-word { transition: none; text-shadow: 0 0 10px rgb(255 90 31 / 0.3); }
+  }
+  .loop-top { top: 24%; }
+  .loop-bottom { top: 79%; }
+
+  @media (max-width: 1023px) {
+    .hero { min-height: 0; }
+    .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; padding-block: 2.5rem 10rem; }
+    .hero-loop { height: 34vh; }
+    .loop-word { font-size: 0.625rem; letter-spacing: 0.14em; line-height: 1.35; }
+    .hero-flow { font-size: 0.95rem; }
+  }
+
+  .prod-flip .prod-copy { order: 2; }
+  @media (max-width: 1023px) {
+    .prod-flip .prod-copy { order: 0; }
+  }
+
+  /* Service rows: a tint wipes in from the left on hover, the CTA slides into place */
+  .service-row {
+    position: relative;
+    isolation: isolate;
+    margin-inline: -1rem;
+    padding-inline: 1rem;
+    color: inherit;
+    text-decoration: none;
+  }
+  .service-row::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--color-ultra-wash);
+    clip-path: inset(0 100% 0 0);
+    transition: clip-path 260ms var(--ease-out-strong);
+  }
+  .service-row h4 { transition: color 200ms ease; }
+  .service-cta {
+    opacity: 0;
+    transform: translateX(-6px);
+    transition: opacity 200ms ease, transform 260ms var(--ease-out-strong);
+  }
+  .service-row:focus-visible::before { clip-path: inset(0 0 0 0); }
+  .service-row:focus-visible .service-cta { opacity: 1; transform: none; }
+  @media (hover: hover) and (pointer: fine) {
+    .service-row:hover::before { clip-path: inset(0 0 0 0); }
+    .service-row:hover h4 { color: var(--color-link); }
+    .service-row:hover .service-cta { opacity: 1; transform: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .service-row::before, .service-cta { transition: none; }
   }
 </style>
 
 <script>
-  // Navbar scroll effect
-  const nav = document.getElementById('nav');
-  window.addEventListener('scroll', () => {
-    if (window.scrollY > 60) {
-      nav?.classList.add('scrolled');
+  import { animate } from 'motion/mini';
+  import { inView, stagger } from 'motion';
+
+  const NS = 'http://www.w3.org/2000/svg';
+  const IVORY = '#f4eee2';
+  const SIGNAL = '#ff5a1f';
+  const LOOP_SECONDS = 4.6;
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const ease = [0.23, 1, 0.32, 1] as const;
+
+  const path = document.querySelector<SVGPathElement>('#hero-mark');
+  const fx = document.querySelector<SVGSVGElement>('.hero-fx');
+  const rotor = document.querySelector<HTMLElement>('.hero-rotor');
+  const flow = document.querySelector<HTMLElement>('.hero-flow');
+  const inEl = document.querySelector<HTMLElement>('.hero-in');
+  const outEl = document.querySelector<HTMLElement>('.hero-out');
+  const words = document.querySelectorAll<HTMLElement>('.hero-title .word');
+  const loopTop = document.querySelector<HTMLElement>('.loop-top');
+  const loopBottom = document.querySelector<HTMLElement>('.loop-bottom');
+  const flows = [
+    { word: 'business.', input: 'Your workflow', output: 'Handled, measured, logged' },
+    { word: 'sales team.', input: 'Inbound lead', output: 'Qualified, routed to sales' },
+    { word: 'operations.', input: 'Supplier invoice', output: 'Coded, sent for approval' },
+    { word: 'marketing.', input: 'Campaign brief', output: 'Drafted, queued for sign-off' },
+    { word: 'customers.', input: 'Support ticket', output: 'Answered, logged for review' },
+  ];
+
+  if (path && fx && rotor && flow && inEl && outEl) {
+    // Sample the loop once so each frame is a cheap lookup.
+    const N = 900;
+    const len = path.getTotalLength();
+    const pts = Array.from({ length: N + 1 }, (_, i) => path.getPointAtLength((i / N) * len));
+    const at = (t: number) => {
+      const u = (((t % 1) + 1) % 1) * N;
+      const i = Math.floor(u), f = u - i;
+      const a = pts[i], b = pts[Math.min(i + 1, N)];
+      return [a.x + (b.x - a.x) * f, a.y + (b.y - a.y) * f];
+    };
+    const dot = (r: number, fill: string, opacity: number) => {
+      const c = document.createElementNS(NS, 'circle');
+      c.setAttribute('r', r.toFixed(2));
+      c.setAttribute('fill', fill);
+      c.setAttribute('opacity', opacity.toFixed(2));
+      fx.appendChild(c);
+      return c;
+    };
+    // A data stream: a solid head, then packets that spread out and fade behind it.
+    const stream = (color: string, count: number, head: number, strength: number) =>
+      Array.from({ length: count }, (_, i) => {
+        const k = i / count;
+        return { c: dot(head * (1 - k * 0.8), color, strength * Math.pow(1 - k, 1.4)), lag: 0.0035 * i + 0.00026 * i * i };
+      });
+    const signal = stream(SIGNAL, 14, 1.5, 1);
+    const echo = stream(IVORY, 14, 1.5, 0.5);
+    let upper: boolean | null = null;
+    const render = (t: number) => {
+      const inUpper = at(t)[1] < 52.5;
+      if (inUpper !== upper) {
+        upper = inUpper;
+        loopTop?.classList.toggle('lit', inUpper);
+        loopBottom?.classList.toggle('lit', !inUpper);
+      }
+      signal.forEach((p) => { const [x, y] = at(t - p.lag); p.c.setAttribute('cx', x.toFixed(2)); p.c.setAttribute('cy', y.toFixed(2)); });
+      echo.forEach((p) => { const [x, y] = at(t + 0.5 - p.lag); p.c.setAttribute('cx', x.toFixed(2)); p.c.setAttribute('cy', y.toFixed(2)); });
+    };
+
+    if (reduce) {
+      render(0.32);
+      flow.classList.add('done');
     } else {
-      nav?.classList.remove('scrolled');
+      const leave = { transform: 'translateY(-55%)', opacity: 0, filter: 'blur(6px)' };
+      const enter = { transform: ['translateY(55%)', 'translateY(0)'], opacity: [0, 1], filter: ['blur(6px)', 'blur(0px)'] };
+      let k = 0;
+      let t = 0;
+      let running = false;
+      let raf = 0;
+      let prev = 0;
+      let swapping = false;
+
+      const nextFlow = async () => {
+        k += 1;
+        const f = flows[k % flows.length];
+        swapping = true;
+        flow.classList.remove('done');
+        await animate([rotor, inEl, outEl], leave, { duration: 0.3, ease: 'easeIn' }).finished;
+        rotor.textContent = f.word;
+        inEl.textContent = f.input;
+        outEl.textContent = f.output;
+        await animate([rotor, inEl, outEl], enter, { duration: 0.5, ease, delay: stagger(0.06) }).finished;
+        swapping = false;
+      };
+
+      const frame = (now: number) => {
+        const dt = prev ? Math.min(0.05, (now - prev) / 1000) : 0;
+        prev = now;
+        const before = t;
+        t += dt / LOOP_SECONDS;
+        if (Math.floor(t) !== Math.floor(before)) nextFlow();
+        if (!swapping && t % 1 > 0.82) flow.classList.add('done');
+        render(t);
+        if (running) raf = requestAnimationFrame(frame);
+      };
+      const start = () => { if (running) return; running = true; prev = 0; raf = requestAnimationFrame(frame); };
+      const stop = () => { running = false; cancelAnimationFrame(raf); };
+
+      render(0);
+      fx.style.opacity = '0';
+      let started = false;
+      inView('.hero', () => {
+        if (!started) {
+          started = true;
+          animate(words, { transform: ['translateY(105%)', 'translateY(0)'] }, { delay: stagger(0.07), duration: 0.9, ease });
+          animate(rotor, { transform: ['translateY(105%)', 'translateY(0)'] }, { delay: 0.35, duration: 0.9, ease });
+          animate(fx, { opacity: [0, 1] }, { delay: 1.7, duration: 0.6 });
+          setTimeout(start, 1700);
+        } else {
+          start();
+        }
+        return stop;
+      }, { amount: 0.2 });
     }
-  }, { passive: true });
-
-  // Mobile menu toggle
-  const toggle = document.getElementById('mobile-toggle');
-  const menu = document.getElementById('mobile-menu');
-  const bar1 = document.getElementById('bar1');
-  const bar2 = document.getElementById('bar2');
-  const bar3 = document.getElementById('bar3');
-  let menuOpen = false;
-
-  toggle?.addEventListener('click', () => {
-    menuOpen = !menuOpen;
-    if (menuOpen) {
-      menu!.style.maxHeight = menu!.scrollHeight + 'px';
-      bar1!.style.transform = 'rotate(45deg) translate(2px, 2px)';
-      bar2!.style.opacity = '0';
-      bar3!.style.transform = 'rotate(-45deg) translate(2px, -2px)';
-      nav?.classList.add('scrolled');
-    } else {
-      menu!.style.maxHeight = '0';
-      bar1!.style.transform = '';
-      bar2!.style.opacity = '1';
-      bar3!.style.transform = '';
-    }
-  });
-
-  // Close mobile menu on nav link click
-  document.querySelectorAll('.mobile-nav-link').forEach(link => {
-    link.addEventListener('click', () => {
-      menuOpen = false;
-      menu!.style.maxHeight = '0';
-      bar1!.style.transform = '';
-      bar2!.style.opacity = '1';
-      bar3!.style.transform = '';
-    });
-  });
+  }
 </script>
