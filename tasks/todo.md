@@ -110,6 +110,32 @@ No tiered plans, no feature gates, no "Start Free Trial" language.
   Note: Full SEO/GEO/AEO audit completed April 6, 2026 — report at tasks/seo-audit-aether8-ai-2026-04-06.pdf
   Realistic timeline: map pack eligible month 1, page 1 organic for London/Ontario terms by month 4-6
 
+### Social Media Automation Framework
+**Goal:** 2-3 qualified discovery calls/month from social within 90 days. 30 min/week human input after setup.
+
+#### Phase 1 — Account Setup (Alex action required)
+- [ ] LinkedIn personal profile: update headline, about, featured section, banner, vanity URL
+- [ ] LinkedIn company page: complete all fields, add logo + banner, products tab, CTA button
+- [ ] X/Twitter: create @aether8ai, write bio, pin intro tweet, add banner
+- [ ] Buffer: free tier, connect LinkedIn personal + company + X/Twitter
+- [ ] Shield: connect LinkedIn ($8/mo — analytics layer)
+
+#### Phase 1 — Automation Stack (implementation)
+- [x] Content brief template — tasks/social-media/content-brief-template.md
+- [x] Content pillar library with example posts — tasks/social-media/content-pillars.md
+- [x] LinkedIn DM sequence (3-step) — tasks/social-media/dm-sequence.md
+- [x] Analytics tracker structure — tasks/social-media/analytics-tracker.md
+- [x] n8n workflow spec — tasks/social-media/n8n-workflow.md
+- [ ] n8n instance: deploy to Hetzner VPS or n8n Cloud ($20/mo)
+- [ ] Wire n8n workflow: cron → Claude API → Google Doc output
+- [ ] Buffer queue: confirm auto-scheduling fires for LinkedIn + X
+
+#### Phase 2 — Growth (90 days out)
+- [ ] TikTok: evaluate after Scrnr launch — "watch AI pre-screen leads" demo video
+- [ ] YouTube: product walkthrough videos once first case study exists
+- [ ] LinkedIn Newsletter: launch after 500+ followers
+- [ ] Paid LinkedIn targeting: evaluate after organic baseline established
+
 ### Site Improvements
 - [x] Open Graph images per product page — og-home/pursuit/showwalker/scrnr.png (1200×630, dark typographic, product accent glows)
 - [x] Fix hero heading font — h1/h2/h3 switched from Syne → Inter for cleaner multi-line prose rendering
@@ -124,6 +150,24 @@ No tiered plans, no feature gates, no "Start Free Trial" language.
 - [ ] Pursuit app: onboarding/auth flow once client engaged
 - [ ] Showwalker: upgrade from "Early Access" → "Live" when first client deployed
 - [ ] Scrnr waitlist: upgrade from mailto fallback to Beehiiv/Typeform if volume warrants
+
+### Phase 8 — Full Site Redesign (December 2026)
+- [x] Design facelift: applied design-taste-frontend, Emil Kowalski, and impeccable skills
+- [x] Font: switched Inter → Plus Jakarta Sans (body/UI), Syne retained for display headings
+- [x] Hero: centered layout → asymmetric split grid (left content / right animated logo)
+- [x] Hero copy: "AI Built for Your Business. Not Borrowed From Someone Else's."
+- [x] Services: 3-card grid → 6-service bento grid (featured 2/3 card + stacked pair + 3-cell row)
+- [x] New services added: Social Media Automation, Marketing & Lead Gen, AI Enablement & Training
+- [x] Eyebrows reduced from ~6 → 1 (WHAT WE DO on services section)
+- [x] Products: featured Pursuit horizontal card + Showwalker/Scrnr side-by-side
+- [x] About/Why section: 4-stat horizontal strip + 2-col feature grid
+- [x] Contact: simplified to "Let's build AI for your business."
+- [x] Nav CTA: Contact → Talk to Us
+- [x] Scroll event listener made passive
+- [x] `min-h-[100dvh]` applied to hero (mobile viewport stability)
+- [x] CSS animations: glass-card transitions specified (no `all`), prefers-reduced-motion coverage
+- [x] Build verified: `npm run build` zero errors
+- [x] Mobile layout verified: hero stacks correctly, logo below content, bento single-column
 
 ---
 
@@ -159,3 +203,41 @@ No tiered plans, no feature gates, no "Start Free Trial" language.
 - Vercel Hobby plan: host-based rewrites not used
 - Routing: Cloudflare proxied CNAMEs + 3 Redirect Rules (301) → aether8.ai/[product]/
 - scrnr.aether8.ai → aether8.ai/scrnr/ confirmed redirecting
+
+### Session: April 6, 2026 — SEO Audit + About Page + Social Media Framework
+
+**SEO/GEO/AEO audit:**
+- Full audit completed on aether8.ai — SEO 6/10, GEO 5/10, AEO 3/10
+- Report: tasks/seo-audit-aether8-ai-2026-04-06.pdf + .docx
+- Critical fixes applied: sameAs populated (LinkedIn + GitHub), title trimmed, meta description trimmed, OG images added to all 4 pages
+- h1/h2/h3 reverted from Syne → Inter (cleaner descenders, better multi-line rendering)
+- gradient-text descender clipping fixed (padding-bottom/margin-bottom on .gradient-text)
+- Local SEO strategy added to todo (GBP, citations, 5 blog articles)
+
+**About page:**
+- Built full /about/ page: founder story, 4-era timeline, 3 principles, 5-question FAQ section
+- FAQPage JSON-LD schema added for AEO/featured snippet eligibility
+- All body text text-[15px] leading-relaxed, zero em-dashes
+- Nav on index.astro updated: ABOUT → /about/
+
+**OG images:**
+- 4 images generated (og-home, og-pursuit, og-showwalker, og-scrnr): 1200×630 dark typographic
+- Python/Pillow generator script: tasks/gen_og.py
+- ogImage prop wired into all 4 pages
+
+**Pursuit engagement pricing:**
+- Internal pricing model: tasks/pursuit-engagement-pricing.md
+- 3-phase model (Discovery $1.5-2.5K, Deployment $4.5-25K, Retainer $1.8-6.5K/mo)
+- COGS math + B2BRocket comparison included
+
+**Social media automation framework:**
+- Full plan: tasks/social-media/ directory
+  - content-brief-template.md — Claude API prompt, pillar rotation, n8n variable mapping
+  - content-pillars.md — 5 pillars with 3-4 worked example posts each
+  - dm-sequence.md — 3-touch LinkedIn DM sequence with 3 variants per touch
+  - analytics-tracker.md — Google Sheets structure, benchmarks, red flag signals
+  - n8n-workflow.md — full node-by-node spec, code, deployment options
+- Platform decision: LinkedIn primary, X secondary, TikTok deferred to Scrnr launch
+- Stack: Claude API (haiku) + n8n + Buffer + Shield + Close CRM
+- Target: 2-3 discovery calls/month from social by day 90
+- Human input requirement: 30 min/week (Monday review only)
