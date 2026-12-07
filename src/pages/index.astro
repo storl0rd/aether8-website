@@ -422,15 +422,15 @@ const principles = [
         linear-gradient(to bottom, rgb(31 63 209 / 0) 0%, #1a2c94 35%, #111a52 62%, #0d0f24 82%, var(--color-bg) 100%);
     }
   }
-  .hero-grid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: 3rem; align-items: center; padding-block: 3rem 9rem; }
-  .hero-title { font-size: clamp(2.4rem, 5.3vw, 5.6rem); line-height: 0.95; letter-spacing: -0.04em; font-stretch: 118%; }
+  .hero-grid { display: grid; grid-template-columns: minmax(0, 5.4fr) minmax(0, 6.6fr); gap: 2.5rem; align-items: center; padding-block: 3rem 9rem; }
+  .hero-title { font-size: clamp(2.2rem, 4.3vw, 4.75rem); line-height: 0.95; letter-spacing: -0.04em; font-stretch: 118%; }
   .hero-title .line { display: block; overflow: hidden; padding-bottom: 0.1em; }
   .hero-title .word, .hero-rotor { display: inline-block; }
   .hero-flow { margin-top: 1.75rem; display: flex; align-items: center; flex-wrap: wrap; gap: 0.6rem 0.85rem; min-height: 1.6em; font-size: 1.05rem; font-weight: 600; font-stretch: 106%; }
   .hero-in { display: inline-block; }
   .hero-arrow { display: inline-flex; color: rgb(244 238 226 / 0.6); }
-  .hero-out { position: relative; padding-left: 1.05rem; color: var(--color-ivory); min-height: 1.2em; }
-  .hero-out::before { content: ""; position: absolute; left: 0; top: 50%; width: 8px; height: 8px; margin-top: -4px; background: rgb(244 238 226 / 0.35); transition: background-color 300ms ease; }
+  .hero-out { position: relative; padding-left: 1.05rem; color: var(--color-ivory); min-height: 1.2em; line-height: 1.2; }
+  .hero-out::before { content: ""; position: absolute; left: 0; top: 0.6em; width: 8px; height: 8px; margin-top: -4px; background: rgb(244 238 226 / 0.35); transition: background-color 300ms ease; }
   .hero-flow.done .hero-out::before { background: var(--color-signal); }
   .hero-out :global(.w) { display: inline-block; opacity: 0; filter: blur(6px); transform: translateY(4px); transition: opacity 420ms ease, filter 520ms ease, transform 520ms var(--ease-out-strong); }
   .hero-out :global(.w.in) { opacity: 1; filter: blur(0); transform: none; }
@@ -463,10 +463,26 @@ const principles = [
 
   @media (max-width: 1023px) {
     .hero { min-height: 0; }
-    .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; padding-block: 2.5rem 10rem; }
-    .bits-stage { height: 46vh; }
+    /* The 8 sits beside the headline; description and buttons run full width below. */
+    .hero-grid {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 38%);
+      grid-template-areas: "head fig" "flow fig" "sub sub" "act act";
+      column-gap: 0.75rem;
+      row-gap: 0;
+      align-items: center;
+      padding-block: 2.25rem 10rem;
+    }
+    .hero-grid > div:first-child { display: contents; }
+    .hero-title { grid-area: head; align-self: end; font-size: clamp(1.85rem, 8vw, 3.4rem); font-stretch: 106%; }
+    .hero-flow { grid-area: flow; align-self: start; font-size: 0.9rem; gap: 0.35rem 0.6rem; }
+    .hero-sub { grid-area: sub; }
+    .hero-actions { grid-area: act; }
+    .hero-figure { grid-area: fig; align-self: center; }
+    .bits-stage { height: clamp(15rem, 64vw, 28rem); }
     .loop-word { font-size: 0.5625rem; letter-spacing: 0.12em; line-height: 1.3; }
-    .hero-flow { font-size: 0.95rem; }
+  }
+  @media (max-width: 639px) {
+    .loop-word { display: none; }
   }
 
   /* Product switcher */
@@ -629,7 +645,7 @@ const principles = [
     // The 8: scattered bits gather into infinity, spin into the mark, then flow along it.
     const bits = createBits8(canvas, {
       reduce,
-      count: small ? 2200 : 5400,
+      count: small ? 1500 : 5400,
       onHalf: (upper) => {
         loopTop.classList.toggle('lit', upper);
         loopBottom.classList.toggle('lit', !upper);
