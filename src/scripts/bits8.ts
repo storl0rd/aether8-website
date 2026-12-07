@@ -103,6 +103,7 @@ export function createBits8(canvas: HTMLCanvasElement, opts: Bits8Options) {
     mouse.y = -9999;
   });
 
+  let S = 1;
   const project = (x: number, y: number, z: number, rz: number, ry: number) => {
     // Spin about Z (infinity to 8), then a gentle turn about Y and a fixed tilt about X.
     let cx = Math.cos(rz), sx = Math.sin(rz);
@@ -119,7 +120,6 @@ export function createBits8(canvas: HTMLCanvasElement, opts: Bits8Options) {
     Z = Y * st + Z * ct;
     Y = Y2;
     const persp = 3.4 / (3.4 - Z);
-    const S = Math.min(H * 0.45, W * 0.78);
     return { x: W / 2 + X * S * persp, y: H / 2 + Y * S * persp, z: Z, p: persp };
   };
 
@@ -139,6 +139,11 @@ export function createBits8(canvas: HTMLCanvasElement, opts: Bits8Options) {
     const t = opts.reduce ? 99 : (performance.now() - start) / 1000;
     const spin = easeInOut((t - 2.3) / 1.2);
     const rz = spin * (Math.PI / 2);
+    // The sideways infinity is twice as wide as the upright 8, so it forms at a size that fits the frame's width
+    // (curve plus tube spans 2.24 units) and grows into the 8 as it spins.
+    const fitInfinity = Math.min(H * 0.45, W / 2.4);
+    const fitEight = Math.min(H * 0.45, W / 1.5);
+    S = fitInfinity + (fitEight - fitInfinity) * spin;
     const live = t > 3.5;
     const ry = live ? Math.sin((t - 3.5) * 0.35) * 0.3 * Math.min(1, (t - 3.5) / 2) : 0;
     if (live && !opts.reduce) {

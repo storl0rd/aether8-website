@@ -26,15 +26,15 @@ const {
       <Logo class="h-8 w-auto sm:h-9" />
     </a>
 
-    <nav class="hidden items-center gap-8 md:flex" aria-label="Primary">
+    <nav class="hidden items-center gap-5 md:flex lg:gap-8" aria-label="Primary">
       {links.map((l) => (
         <a
           href={l.href}
-          class="nav-link label text-ink-soft hover:text-fg"
+          class="nav-link label whitespace-nowrap text-ink-soft hover:text-fg"
           aria-current={current === l.href ? 'page' : undefined}
         >{l.label}</a>
       ))}
-      <a href={cta.href} class="btn btn-sm">{cta.label}</a>
+      <a href={cta.href} class="btn btn-sm whitespace-nowrap">{cta.label}</a>
     </nav>
 
     <button
