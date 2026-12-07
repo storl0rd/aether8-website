@@ -169,6 +169,27 @@ No tiered plans, no feature gates, no "Start Free Trial" language.
 - [x] Build verified: `npm run build` zero errors
 - [x] Mobile layout verified: hero stacks correctly, logo below content, bento single-column
 
+### Phase 9 — New Brand Identity + Full Site Rebuild (branch feature/brand-identity)
+- [x] PRODUCT.md written (brand meaning: Aether = information universe, 8 = infinity; tagline binding)
+- [x] Visual direction chosen: National Identity Program (Canadian modernism; white, ink, ultramarine #1f3fd1, 12-col grid, square corners)
+- [x] Logo chosen: Over-Under (vector monoline 8 + hand-drawn AETHER caps) — public/brand/, favicon.svg, avatar PNG
+- [x] Typeface: Archivo variable, self-hosted via @fontsource-variable/archivo (no Google Fonts request)
+- [x] Shared components: SiteNav, SiteFooter, CloseCta, SampleTable, Logo, Mark, Arrow
+- [x] Homepage rebuilt: hero with working "What should AI take off your plate?" mailto action, drawn 8 + tagline, services list, Discover/Deploy/Run, products spec sheet, principles
+- [x] About, Pursuit, Showwalker, Scrnr rebuilt on the same system (Scrnr waitlist API unchanged)
+- [x] OG images regenerated (rendered in headless Chrome, provenance embedded)
+- [x] Removed unprovable claims: "0 Hallucinations" stat, "No hallucinations reaching customers"
+- [x] Finish review verdict + DESIGN.md
+- [x] Visual uplift: hero ultramarine field, mark as field device, grouped interactive services, sequence-line draw, table score bars
+- [x] Signal Orange (#ff5a1f) added as fourth brand colour; dark mode via prefers-color-scheme
+- [x] Ivory ground (#faf8f2) replaces white; warm mist and hairlines
+- [x] Hero E: "Intelligence built for your [word]" kinetic poster with the 8 as live system (motion/mini, ~5 KB)
+- [x] Warmer ivory #f4eee2; ivory replaces white on colour fields; headline sizes reduced ~15-20%
+- [x] Taste Skill-style uplift: hero horizon gradient, product showcase rows with gradient panels, scroll-driven reveals
+- [x] Hero 8 enlarged; data-stream comet (orange head, fading packet tail, ivory echo) travels the loop
+- [ ] Regenerate LinkedIn banner/profile images with the new identity
+- [ ] Remove old logo PNGs from public/ once nothing external links to them
+
 ---
 
 ## Review

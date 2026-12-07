@@ -1,0 +1,60 @@
+---
+import Logo from './Logo.astro';
+const year = new Date().getFullYear();
+---
+
+<footer class="on-ink bg-ink text-ivory">
+  <div class="wrap grid-12 gap-y-10 py-16">
+    <div class="col-span-12 md:col-span-5">
+      <a href="/" class="footer-logo inline-block" aria-label="Aether8 home">
+        <Logo class="h-10 w-auto" />
+      </a>
+      <p class="label mt-6 text-ivory/70">Intelligent Systems, Infinite Possibilities</p>
+    </div>
+
+    <nav class="col-span-6 md:col-span-2" aria-label="Company">
+      <p class="label mb-4 text-ivory/55">Company</p>
+      <ul class="space-y-2.5">
+        <li><a class="footer-link" href="/#services">Services</a></li>
+        <li><a class="footer-link" href="/#process">How we work</a></li>
+        <li><a class="footer-link" href="/about/">About</a></li>
+      </ul>
+    </nav>
+
+    <nav class="col-span-6 md:col-span-2" aria-label="Products">
+      <p class="label mb-4 text-ivory/55">Products</p>
+      <ul class="space-y-2.5">
+        <li><a class="footer-link" href="/pursuit/">Pursuit</a></li>
+        <li><a class="footer-link" href="/showwalker/">Showwalker</a></li>
+        <li><a class="footer-link" href="/scrnr/">Scrnr</a></li>
+      </ul>
+    </nav>
+
+    <div class="col-span-12 md:col-span-3">
+      <p class="label mb-4 text-ivory/55">Contact</p>
+      <a class="footer-link text-lg font-semibold" href="mailto:hello@aether8.ai">hello@aether8.ai</a>
+      <p class="mt-2 text-ivory/70">London, Ontario. Serving businesses across Canada.</p>
+    </div>
+
+    <div class="col-span-12 flex flex-col gap-2 border-t border-ivory/15 pt-6 text-sm text-ivory/60 sm:flex-row sm:justify-between">
+      <p>&copy; {year} Aether8 AI Consulting Inc.</p>
+      <p>Built and run in Canada.</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer-logo {
+    --logo-word: var(--color-ivory);
+    --logo-mark: var(--color-ivory);
+  }
+  .footer-link {
+    color: var(--color-ivory);
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    transition: text-decoration-color 200ms ease;
+  }
+  .footer-link:hover {
+    text-decoration-color: currentColor;
+  }
+</style>

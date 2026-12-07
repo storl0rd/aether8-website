@@ -1,0 +1,83 @@
+---
+interface Props {
+  title: string;
+  columns: string[];
+  rows: { cells: string[]; muted?: boolean }[];
+  note?: string;
+  bars?: boolean;
+}
+
+const { title, columns, rows, note = 'Illustrative sample. Not real accounts or results.', bars = false } = Astro.props;
+const last = columns.length - 1;
+---
+
+<figure class="sample m-0 bg-bg" data-inview>
+  <figcaption class="flex items-center justify-between gap-4 bg-ink px-5 py-3 text-ivory">
+    <span class="label">{title}</span>
+  </figcaption>
+  <div class="overflow-x-auto"><table class="w-full border-collapse text-left">
+    <thead>
+      <tr>
+        {columns.map((c, i) => (
+          <th scope="col" class:list={['label px-3 pt-4 pb-3 text-ink-mute sm:px-5', { 'text-right': i === last }]}>{c}</th>
+        ))}
+      </tr>
+    </thead>
+    <tbody>
+      {rows.map((r) => (
+        <tr class:list={['border-t border-rule', { 'text-ink-mute': r.muted }]}>
+          {r.cells.map((cell, i) => (
+            <td class:list={['px-3 py-3.5 align-top sm:px-5', { 'tnum text-right font-bold [font-stretch:112%]': i === last, 'font-semibold': i === 0 }]}>
+              {i === last ? (
+                <span class="inline-flex flex-col items-end gap-1.5">
+                  <span class:list={[{ score: !r.muted }]}>{cell}</span>
+                  {bars && <span class="score-bar" style={`--v:${Number(cell) / 100}`} aria-hidden="true"></span>}
+                </span>
+              ) : cell}
+            </td>
+          ))}
+        </tr>
+      ))}
+    </tbody>
+  </table></div>
+  <p class="border-t border-rule px-5 py-3 text-xs text-ink-mute">{note}</p>
+</figure>
+
+<style>
+  .sample {
+    box-shadow: 0 0 0 2px var(--color-fg);
+  }
+  .score {
+    color: var(--color-link);
+  }
+  .score-bar {
+    display: block;
+    width: 3.5rem;
+    height: 3px;
+    background: currentColor;
+    transform-origin: right;
+    transform: scaleX(var(--v));
+    transition: transform 700ms var(--ease-out-strong);
+  }
+  .score + .score-bar { background: var(--color-link); }
+  tbody tr {
+    transition: opacity 360ms ease, transform 420ms var(--ease-out-strong);
+  }
+  tbody tr:nth-child(2), tbody tr:nth-child(2) .score-bar { transition-delay: 60ms; }
+  tbody tr:nth-child(3), tbody tr:nth-child(3) .score-bar { transition-delay: 120ms; }
+  tbody tr:nth-child(4), tbody tr:nth-child(4) .score-bar { transition-delay: 180ms; }
+  tbody tr:nth-child(5), tbody tr:nth-child(5) .score-bar { transition-delay: 240ms; }
+  :global(.js) .sample:not(.is-in) tbody tr { opacity: 0; transform: translateY(6px); }
+  :global(.js) .sample:not(.is-in) .score-bar { transform: scaleX(0); }
+  @media (prefers-reduced-motion: reduce) {
+    tbody tr, .score-bar { transition: none; }
+    :global(.js) .sample:not(.is-in) tbody tr { opacity: 1; transform: none; }
+    :global(.js) .sample:not(.is-in) .score-bar { transform: scaleX(var(--v)); }
+  }
+  td, th {
+    font-size: 0.875rem;
+  }
+  @media (min-width: 640px) {
+    td, th { font-size: 0.9375rem; }
+  }
+</style>

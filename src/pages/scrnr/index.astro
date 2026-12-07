@@ -1,378 +1,271 @@
 ---
 import Layout from '../../layouts/Layout.astro';
-const year = new Date().getFullYear();
+import SiteNav from '../../components/SiteNav.astro';
+import Mark from '../../components/Mark.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+import SampleTable from '../../components/SampleTable.astro';
+import Arrow from '../../components/Arrow.astro';
+
+const facts = [
+  { figure: 'Contacts decay', body: 'Phone numbers, emails, and addresses go stale every year, faster than most teams realise.' },
+  { figure: 'Budget leaks', body: 'Every call, text, and email sent to an unreachable contact is outreach spend with no return.' },
+  { figure: 'Hours go to triage', body: 'Paid staff time spent pre-screening contacts by hand is work Scrnr handles automatically.' },
+];
+
+const benefits = [
+  {
+    name: 'AI contact verification',
+    body: 'Phone, email, and address validated before your team touches the contact. Dead records suppressed automatically. Clean data in, clean data out.',
+    tags: ['Phone', 'Email', 'Address'],
+  },
+  {
+    name: 'Intelligent pre-screening',
+    body: 'Consumers answer a short AI-driven qualification questionnaire, customised to your business type. Only qualified leads reach your queue.',
+    tags: ['SMS', 'Web form', 'CASL compliant'],
+  },
+  {
+    name: 'Automated lead routing',
+    body: 'Greenlit contacts go straight to your calendar or CRM queue. Stale contacts go to nurture or suppression. Zero manual triage. Full audit trail.',
+    tags: ['CRM sync', 'Auto-route'],
+  },
+];
+
+const industries = [
+  ['real_estate', 'Real Estate'],
+  ['insurance', 'Insurance / Financial Services'],
+  ['home_services', 'Home Services'],
+  ['dental_medspa', 'Dental / Medspa'],
+  ['fitness', 'Fitness / Wellness'],
+  ['mortgage', 'Mortgage / Lending'],
+  ['other', 'Other'],
+];
 ---
 
 <Layout
-  title="Scrnr — AI Contact Pre-Screening & Data Hygiene | Aether8"
+  title="Scrnr: AI Contact Pre-Screening & Data Hygiene | Aether8"
   description="Scrnr automates contact verification, intelligent pre-screening, and lead routing for B2C businesses. Only qualified, reachable customers reach your team."
   ogImage="/og-scrnr.png"
 >
+  <SiteNav
+    links={[
+      { label: "What's coming", href: '#how-it-works' },
+      { label: 'All products', href: '/#products' },
+    ]}
+    cta={{ label: 'Join Waitlist', href: '#waitlist' }}
+  />
 
-  <!-- ── Nav ───────────────────────────────────────────────────────────────────── -->
-  <header id="nav" class="fixed top-0 inset-x-0 z-50 transition-all duration-500">
-    <div class="max-w-6xl mx-auto px-6">
-      <nav class="flex items-center justify-between h-16 border-b border-white/[0.04]">
-        <a href="https://aether8.ai" class="flex items-center gap-2 group">
-          <span class="text-[13px] font-semibold tracking-[0.25em] uppercase text-white/90">
-            AETHER<span class="text-[var(--color-accent)]">8</span><span class="text-white/30">.ai</span>
-          </span>
-        </a>
-        <div class="flex items-center gap-4">
-          <a
-            href="#waitlist"
-            class="text-[11px] tracking-[0.15em] uppercase border border-emerald-500/30 text-emerald-400/80 px-5 py-2 rounded-full hover:border-emerald-500 hover:text-emerald-400 hover:bg-emerald-500/5 transition-all duration-300"
-          >Join Waitlist</a>
+  <main id="main">
+    <section class="py-16 md:py-24" aria-labelledby="product-title">
+      <div class="wrap grid-12 items-center gap-y-14">
+        <div class="col-span-12 lg:col-span-6">
+          <h1 id="product-title" class="text-[clamp(3rem,7vw,4.75rem)] leading-[0.92] [font-stretch:125%]">Scrnr</h1>
+          <p class="mt-6 max-w-[32rem] text-2xl leading-snug [font-stretch:105%]">Stop paying people to call contacts who moved two years ago.</p>
+          <p class="mt-5 max-w-[34rem] text-ink-soft">
+            AI-powered contact verification, pre-screening flows, and lead routing for B2C businesses. Only qualified, reachable customers reach your team.
+          </p>
+          <div class="mt-9 flex flex-col gap-3 sm:flex-row">
+            <a href="#waitlist" class="btn">Join the Waitlist<Arrow /></a>
+            <a href="#how-it-works" class="btn btn-line">See what's coming</a>
+          </div>
+          <p class="status status-open label mt-8 text-ink-soft">Early access</p>
         </div>
-      </nav>
-    </div>
-  </header>
-
-  <!-- ── Hero ──────────────────────────────────────────────────────────────────── -->
-  <section class="min-h-screen flex flex-col items-center justify-center text-center px-6 pt-16 relative overflow-hidden">
-
-    <!-- Background glow -->
-    <div class="absolute inset-0 pointer-events-none">
-      <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[400px] bg-emerald-500/[0.04] rounded-full blur-[130px]" style="animation: glow-breathe 8s ease-in-out infinite;"></div>
-    </div>
-
-    <div class="relative z-10 max-w-3xl mx-auto">
-      <!-- Status badge -->
-      <div class="inline-flex items-center gap-2 text-[10px] text-amber-400/70 tracking-[0.2em] uppercase border border-amber-400/15 bg-amber-400/[0.04] px-4 py-2 rounded-full mb-6 animate-fade-up">
-        <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
-        Early Access · By Aether8
-      </div>
-
-      <!-- Wordmark -->
-      <h1 class="text-6xl md:text-8xl font-extrabold tracking-[0.05em] mb-4 animate-fade-up delay-1" style="background: linear-gradient(135deg, #34d399, #00d4ff, #34d399); background-size: 200%; -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; animation: gradient-shift 6s ease-in-out infinite, fade-in-up 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;">
-        SCRNR
-      </h1>
-
-      <!-- Tagline -->
-      <p class="text-xl md:text-2xl text-white/80 font-light leading-snug mb-4 animate-fade-up delay-2">
-        Stop paying people to call contacts who moved two years ago.
-      </p>
-
-      <!-- Description -->
-      <p class="text-slate-400 text-base md:text-lg leading-relaxed max-w-2xl mx-auto mb-10 animate-fade-up delay-3">
-        AI-powered contact verification, pre-screening flows, and lead routing for B2C businesses. Only qualified, reachable customers reach your team.
-      </p>
-
-      <!-- CTAs -->
-      <div class="flex flex-col sm:flex-row gap-3 justify-center animate-fade-up delay-4">
-        <a
-          href="#waitlist"
-          class="cta-primary group inline-flex items-center justify-center gap-2 bg-white text-[#06060e] px-7 py-3.5 rounded-full text-sm font-semibold tracking-wide hover:bg-emerald-400 transition-all duration-300 shadow-[0_0_30px_rgba(52,211,153,0.15)]"
-        >
-          Join the Waitlist
-          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="group-hover:translate-x-1 transition-transform duration-200"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-        </a>
-        <a
-          href="#how-it-works"
-          class="inline-flex items-center justify-center gap-2 border border-white/10 text-white/70 px-7 py-3.5 rounded-full text-sm font-medium tracking-wide hover:border-white/30 hover:text-white transition-all duration-300"
-        >
-          See How It Works ↓
-        </a>
-      </div>
-    </div>
-
-    <!-- Scroll indicator -->
-    <div class="absolute bottom-10 left-1/2 -translate-x-1/2 animate-fade-up delay-5">
-      <div class="w-px h-12 bg-gradient-to-b from-transparent to-white/20 mx-auto"></div>
-    </div>
-  </section>
-
-  <!-- ── Problem Statement ──────────────────────────────────────────────────────── -->
-  <section class="py-32 px-6">
-    <div class="max-w-4xl mx-auto">
-
-      <div class="glass-card rounded-2xl p-10 md:p-14 reveal relative overflow-hidden" style="border-left: 2px solid rgba(52,211,153,0.3);">
-        <div class="absolute top-0 right-0 w-[400px] h-[250px] bg-emerald-500/[0.03] rounded-full blur-[100px] pointer-events-none"></div>
-        <div class="relative z-10">
-          <h2 class="text-2xl md:text-3xl font-bold text-white mb-8 leading-tight">
-            25% of your contact database is unreachable right now.
-          </h2>
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div>
-              <div class="text-3xl font-extrabold text-emerald-400 mb-2">~25%</div>
-              <p class="text-slate-400 text-[14px] leading-relaxed">Average annual contact decay rate. Phone numbers, emails, and addresses go stale faster than most teams realise.</p>
-            </div>
-            <div>
-              <div class="text-3xl font-extrabold text-emerald-400 mb-2">35%</div>
-              <p class="text-slate-400 text-[14px] leading-relaxed">Of outreach budget wasted on undeliverable contacts in a typical B2C database</p>
-            </div>
-            <div>
-              <div class="text-3xl font-extrabold text-emerald-400 mb-2">$25/hr</div>
-              <p class="text-slate-400 text-[14px] leading-relaxed">Average cost of manual pre-screening staff doing work that Scrnr handles automatically.</p>
+        <div class="col-span-12 lg:col-span-6">
+          <div class="panel panel-warm" aria-hidden="true">
+            <span class="cross"></span><span class="cross"></span><span class="cross"></span><span class="cross"></span>
+            <div class="tilt-in">
+          <SampleTable
+            title="Scrnr / Contact queue"
+            columns={['Contact', 'Check', 'Route']}
+            rows={[
+              { cells: ['J. Moreau', 'Phone verified, pre-screen passed', 'Calendar'] },
+              { cells: ['L. Okafor', 'Email verified, pre-screen passed', 'Calendar'] },
+              { cells: ['R. Chen', 'Address changed', 'Nurture'] },
+              { cells: ['A. Singh', 'Email bounced, number disconnected', 'Suppress'], muted: true },
+            ]}
+            note="Illustrative sample. Not real contacts."
+          />
             </div>
           </div>
         </div>
       </div>
+    </section>
 
-    </div>
-  </section>
-
-  <!-- ── How It Works / Teased Benefits ────────────────────────────────────────── -->
-  <section id="how-it-works" class="py-32 px-6">
-    <div class="max-w-6xl mx-auto">
-
-      <div class="text-center mb-16 reveal">
-        <p class="text-emerald-400/70 text-[11px] tracking-[0.35em] uppercase mb-4 font-medium">What's Coming</p>
-        <h2 class="text-3xl md:text-4xl font-bold tracking-tight">Three problems. One AI deployment.</h2>
-        <p class="text-slate-400 mt-4 max-w-xl mx-auto leading-relaxed">Built for home services, healthcare, fitness, real estate, and any business managing a large B2C contact base.</p>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-
-        <!-- Benefit 1 -->
-        <div class="glass-card rounded-2xl p-8 reveal relative overflow-hidden group">
-          <div class="absolute top-4 right-4">
-            <span class="text-[10px] text-slate-500 tracking-[0.15em] uppercase border border-white/8 bg-white/[0.03] px-2.5 py-1 rounded-full">Coming Soon</span>
-          </div>
-          <div class="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center mb-6">
-            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.15 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.07 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21 16.92z"/></svg>
-          </div>
-          <h3 class="text-white font-semibold text-lg mb-3">AI Contact Verification</h3>
-          <p class="text-slate-400 leading-relaxed text-[15px]">Phone, email, and address validated before your team touches the contact. Dead records suppressed automatically. Clean data in, clean data out.</p>
-          <div class="flex flex-wrap gap-2 mt-6">
-            <span class="text-[11px] text-emerald-400/60 tracking-[0.15em] uppercase border border-emerald-400/15 bg-emerald-400/[0.04] px-3 py-1 rounded-full">Phone</span>
-            <span class="text-[11px] text-emerald-400/60 tracking-[0.15em] uppercase border border-emerald-400/15 bg-emerald-400/[0.04] px-3 py-1 rounded-full">Email</span>
-            <span class="text-[11px] text-emerald-400/60 tracking-[0.15em] uppercase border border-emerald-400/15 bg-emerald-400/[0.04] px-3 py-1 rounded-full">Address</span>
-          </div>
-        </div>
-
-        <!-- Benefit 2 -->
-        <div class="glass-card rounded-2xl p-8 reveal relative overflow-hidden group">
-          <div class="absolute top-4 right-4">
-            <span class="text-[10px] text-slate-500 tracking-[0.15em] uppercase border border-white/8 bg-white/[0.03] px-2.5 py-1 rounded-full">Coming Soon</span>
-          </div>
-          <div class="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center mb-6">
-            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-          </div>
-          <h3 class="text-white font-semibold text-lg mb-3">Intelligent Pre-Screening</h3>
-          <p class="text-slate-400 leading-relaxed text-[15px]">Consumers answer a short AI-driven qualification questionnaire, customised to your business type. Only qualified leads reach your queue.</p>
-          <div class="flex flex-wrap gap-2 mt-6">
-            <span class="text-[11px] text-emerald-400/60 tracking-[0.15em] uppercase border border-emerald-400/15 bg-emerald-400/[0.04] px-3 py-1 rounded-full">SMS</span>
-            <span class="text-[11px] text-emerald-400/60 tracking-[0.15em] uppercase border border-emerald-400/15 bg-emerald-400/[0.04] px-3 py-1 rounded-full">Web Form</span>
-            <span class="text-[11px] text-emerald-400/60 tracking-[0.15em] uppercase border border-emerald-400/15 bg-emerald-400/[0.04] px-3 py-1 rounded-full">CASL Compliant</span>
-          </div>
-        </div>
-
-        <!-- Benefit 3 -->
-        <div class="glass-card rounded-2xl p-8 reveal relative overflow-hidden group">
-          <div class="absolute top-4 right-4">
-            <span class="text-[10px] text-slate-500 tracking-[0.15em] uppercase border border-white/8 bg-white/[0.03] px-2.5 py-1 rounded-full">Coming Soon</span>
-          </div>
-          <div class="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center mb-6">
-            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
-          </div>
-          <h3 class="text-white font-semibold text-lg mb-3">Automated Lead Routing</h3>
-          <p class="text-slate-400 leading-relaxed text-[15px]">Greenlit contacts go straight to your calendar or CRM queue. Stale contacts go to nurture or suppression. Zero manual triage. Full audit trail.</p>
-          <div class="flex flex-wrap gap-2 mt-6">
-            <span class="text-[11px] text-emerald-400/60 tracking-[0.15em] uppercase border border-emerald-400/15 bg-emerald-400/[0.04] px-3 py-1 rounded-full">CRM Sync</span>
-            <span class="text-[11px] text-emerald-400/60 tracking-[0.15em] uppercase border border-emerald-400/15 bg-emerald-400/[0.04] px-3 py-1 rounded-full">Auto-Route</span>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ── Waitlist CTA ───────────────────────────────────────────────────────────── -->
-  <section id="waitlist" class="py-32 px-6 relative overflow-hidden">
-    <div class="accent-line max-w-6xl mx-auto mb-32"></div>
-    <div class="absolute inset-0 pointer-events-none">
-      <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[300px] bg-emerald-500/[0.04] rounded-full blur-[100px]"></div>
-    </div>
-    <div class="relative z-10 max-w-2xl mx-auto reveal">
-
-      <!-- Heading block — always visible -->
-      <div class="text-center mb-10">
-        <p class="text-emerald-400/70 text-[11px] tracking-[0.35em] uppercase mb-6 font-medium">Early Access</p>
-        <h2 class="text-3xl md:text-4xl font-bold tracking-tight mb-6 leading-tight">
-          Built for high-volume B2C businesses<br class="hidden sm:block" /> that can't afford bad data.
-        </h2>
-        <p class="text-slate-400 leading-relaxed mb-2 max-w-lg mx-auto">
-          Home services. Dental &amp; medspa. Fitness studios. Mortgage &amp; insurance brokers. If you're working a large consumer contact base, Scrnr is built for you.
-        </p>
-        <p class="text-emerald-400/50 text-[13px]">Free contact health check included for all early access partners.</p>
-      </div>
-
-      <!-- Form state: default -->
-      <div id="waitlist-form-wrap" class="glass-card rounded-2xl p-8 md:p-10" style="border-color: rgba(52,211,153,0.12);">
-        <form id="waitlist-form" class="flex flex-col gap-5" novalidate>
-
-          <!-- Name + Email row -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div class="flex flex-col gap-1.5">
-              <label for="wl-name" class="text-[11px] text-slate-400 tracking-[0.15em] uppercase">Your Name</label>
-              <input
-                id="wl-name" name="name" type="text" required autocomplete="name"
-                placeholder="Jane Smith"
-                class="bg-white/[0.04] border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder:text-slate-600 focus:outline-none focus:border-emerald-500/50 focus:bg-white/[0.06] hover:border-white/20 transition-all duration-200"
-              />
+    <section class="border-t-2 border-fg py-20 md:py-28" aria-labelledby="problem-title">
+      <div class="wrap">
+        <h2 id="problem-title" class="headline max-w-[44rem]">Part of your contact database is unreachable right now.</h2>
+        <dl class="mt-14 grid gap-10 md:grid-cols-3">
+          {facts.map((f) => (
+            <div class="border-t-2 border-fg pt-5">
+              <dt class="tnum text-2xl font-bold [font-stretch:112%]">{f.figure}</dt>
+              <dd class="mt-3 text-ink-soft">{f.body}</dd>
             </div>
-            <div class="flex flex-col gap-1.5">
-              <label for="wl-email" class="text-[11px] text-slate-400 tracking-[0.15em] uppercase">Work Email</label>
-              <input
-                id="wl-email" name="email" type="email" required autocomplete="email"
-                placeholder="jane@company.com"
-                class="bg-white/[0.04] border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder:text-slate-600 focus:outline-none focus:border-emerald-500/50 focus:bg-white/[0.06] hover:border-white/20 transition-all duration-200"
-              />
-            </div>
-          </div>
-
-          <!-- Business type -->
-          <div class="flex flex-col gap-1.5">
-            <label for="wl-business" class="text-[11px] text-slate-400 tracking-[0.15em] uppercase">Business Type</label>
-            <select
-              id="wl-business" name="business_type" required
-              class="border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-emerald-500/50 hover:border-white/20 transition-all duration-200 appearance-none"
-              style="background-color: #0d0d1a; background-image: url('data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2216%22 height=%2216%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%2364748b%22 stroke-width=%222%22><path d=%22m6 9 6 6 6-6%22/></svg>'); background-repeat: no-repeat; background-position: right 14px center;"
-            >
-              <option value="" disabled selected class="bg-[#0d0d1a] text-slate-400">Select your industry</option>
-              <option value="real_estate" class="bg-[#0d0d1a]">Real Estate</option>
-              <option value="insurance" class="bg-[#0d0d1a]">Insurance / Financial Services</option>
-              <option value="home_services" class="bg-[#0d0d1a]">Home Services</option>
-              <option value="dental_medspa" class="bg-[#0d0d1a]">Dental / Medspa</option>
-              <option value="fitness" class="bg-[#0d0d1a]">Fitness / Wellness</option>
-              <option value="mortgage" class="bg-[#0d0d1a]">Mortgage / Lending</option>
-              <option value="other" class="bg-[#0d0d1a]">Other</option>
-            </select>
-          </div>
-
-          <!-- Optional notes -->
-          <div class="flex flex-col gap-1.5">
-            <label for="wl-notes" class="text-[11px] text-slate-400 tracking-[0.15em] uppercase">
-              Contact Volume <span class="text-slate-600 normal-case tracking-normal">(optional)</span>
-            </label>
-            <input
-              id="wl-notes" name="notes" type="text"
-              placeholder="Approx. database size and current workflow"
-              class="bg-white/[0.04] border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder:text-slate-600 focus:outline-none focus:border-emerald-500/50 focus:bg-white/[0.06] hover:border-white/20 transition-all duration-200"
-            />
-          </div>
-
-          <!-- Error message -->
-          <p id="wl-error" class="hidden text-red-400 text-[13px] text-center"></p>
-
-          <!-- Submit -->
-          <button
-            type="submit" id="wl-submit"
-            class="cta-primary group inline-flex items-center justify-center gap-2 bg-white text-[#06060e] px-8 py-3.5 rounded-full text-sm font-semibold tracking-wide hover:bg-emerald-400 transition-all duration-300 shadow-[0_0_30px_rgba(52,211,153,0.15)] disabled:opacity-50 disabled:cursor-not-allowed"
-          >
-            <span id="wl-submit-label">Join the Waitlist</span>
-            <svg id="wl-arrow" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="group-hover:translate-x-1 transition-transform duration-200"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-            <svg id="wl-spinner" class="hidden animate-spin" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg>
-          </button>
-
-          <p class="text-slate-600 text-[11px] text-center">No spam. We'll reach out when a deployment slot opens.</p>
-        </form>
+          ))}
+        </dl>
       </div>
+    </section>
 
-      <!-- Success state (hidden until form submitted) -->
-      <div id="waitlist-success" class="hidden glass-card rounded-2xl p-10 text-center" style="border-color: rgba(52,211,153,0.2);">
-        <div class="w-12 h-12 rounded-full bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center mx-auto mb-6">
-          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+    <section id="how-it-works" class="field-mark-host glow-ultra on-ultra bg-ultra py-20 text-ivory md:py-28" aria-labelledby="how-title">
+      <Mark class="field-mark text-ultra-deep" id="band-mark" />
+      <div class="wrap">
+        <div>
+          <h2 id="how-title" class="display max-w-[52rem]">Three problems. One AI deployment.</h2>
+          <p class="mt-6 max-w-[36rem] text-lg text-ivory/85">
+            Built for home services, healthcare, fitness, real estate, and any business managing a large B2C contact base. All three are coming to early access partners first.
+          </p>
         </div>
-        <h3 class="text-white font-semibold text-xl mb-3">You're on the list.</h3>
-        <p class="text-slate-400 leading-relaxed max-w-sm mx-auto mb-2">Check your inbox for a confirmation. We'll be in touch when your deployment slot opens.</p>
-        <p class="text-emerald-400/60 text-[13px]">Free contact health check included.</p>
+        <ol class="steps mt-16 grid gap-12 md:grid-cols-3 md:gap-8">
+          {benefits.map((b) => (
+            <li>
+              <h3 class="text-2xl [font-stretch:115%]">{b.name}</h3>
+              <p class="mt-4 max-w-[24rem] text-ivory/85">{b.body}</p>
+              <p class="label mt-5 text-ivory/75">{b.tags.join(' / ')}</p>
+            </li>
+          ))}
+        </ol>
       </div>
+    </section>
 
-    </div>
-  </section>
+    <section id="waitlist" class="py-20 md:py-28" aria-labelledby="waitlist-title">
+      <div class="wrap grid-12 gap-y-12">
+        <div class="col-span-12 lg:col-span-5">
+          <h2 id="waitlist-title" class="headline">Built for high-volume B2C businesses that can't afford bad data.</h2>
+          <p class="mt-6 max-w-[32rem] text-ink-soft">
+            Home services. Dental and medspa. Fitness studios. Mortgage and insurance brokers. If you're working a large consumer contact base, Scrnr is built for you.
+          </p>
+          <p class="status label mt-8 text-fg">Free contact health check for early access partners</p>
+        </div>
 
-  <!-- ── Footer ─────────────────────────────────────────────────────────────────── -->
-  <footer class="py-12 px-6 border-t border-white/[0.04]">
-    <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
-      <p class="text-slate-500 text-[13px]">Part of the Aether8 product suite</p>
-      <div class="flex items-center gap-6 text-[13px]">
-        <a href="https://pursuit.aether8.ai" class="text-slate-400 hover:text-slate-200 transition-colors duration-200">Pursuit</a>
-        <a href="https://showwalker.aether8.ai" class="text-slate-400 hover:text-slate-200 transition-colors duration-200">Showwalker</a>
-        <a href="https://aether8.ai" class="text-slate-400 hover:text-slate-200 transition-colors duration-200">aether8.ai</a>
+        <div class="col-span-12 lg:col-span-6 lg:col-start-7">
+          <div id="waitlist-form-wrap" class="border-2 border-fg p-6 sm:p-10">
+            <form id="waitlist-form" class="flex flex-col gap-6" novalidate>
+              <div class="grid gap-6 sm:grid-cols-2">
+                <div>
+                  <label for="wl-name" class="mb-2 block font-semibold">Your name</label>
+                  <input id="wl-name" name="name" type="text" required autocomplete="name" placeholder="Jane Smith" class="field" />
+                </div>
+                <div>
+                  <label for="wl-email" class="mb-2 block font-semibold">Work email</label>
+                  <input id="wl-email" name="email" type="email" required autocomplete="email" placeholder="jane@company.com" class="field" />
+                </div>
+              </div>
+
+              <div>
+                <label for="wl-business" class="mb-2 block font-semibold">Business type</label>
+                <select id="wl-business" name="business_type" required class="field field-select">
+                  <option value="" disabled selected>Select your industry</option>
+                  {industries.map(([value, label]) => <option value={value}>{label}</option>)}
+                </select>
+              </div>
+
+              <div>
+                <label for="wl-notes" class="mb-2 block font-semibold">Contact volume <span class="font-normal text-ink-mute">(optional)</span></label>
+                <input id="wl-notes" name="notes" type="text" placeholder="Approx. database size and current workflow" class="field" />
+              </div>
+
+              <p id="wl-error" class="hidden text-sm font-semibold text-[var(--color-error)]" role="alert"></p>
+
+              <button type="submit" id="wl-submit" class="btn w-full">
+                <span id="wl-submit-label">Join the Waitlist</span>
+                <Arrow />
+              </button>
+
+              <p class="text-sm text-ink-mute">No spam. We'll reach out when a deployment slot opens.</p>
+            </form>
+          </div>
+
+          <div id="waitlist-success" class="hidden bg-ultra p-8 text-ivory sm:p-10" role="status" tabindex="-1">
+            <h3 class="text-3xl [font-stretch:115%]">You're on the list.</h3>
+            <p class="mt-4 max-w-[30rem] text-ivory/85">Check your inbox for a confirmation. We'll be in touch when your deployment slot opens.</p>
+            <p class="label mt-6 text-ivory/80">Free contact health check included</p>
+          </div>
+        </div>
       </div>
-      <p class="text-slate-600 text-[13px]">&copy; {year} Aether8 AI Consulting Inc.</p>
-    </div>
-  </footer>
+    </section>
+  </main>
 
-  <style>
-    #nav.scrolled {
-      background: rgba(6, 6, 14, 0.85);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border-bottom: 1px solid rgba(255,255,255,0.05);
+  <SiteFooter />
+</Layout>
+
+<style>
+  .field-select {
+    appearance: none;
+    padding-right: 2.75rem;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%230b0b0c' stroke-width='2.5' stroke-linecap='square'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+    cursor: pointer;
+  }
+  @media (prefers-color-scheme: dark) {
+    .field-select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23f4f5f7' stroke-width='2.5' stroke-linecap='square'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
     }
-    /* Product-specific hover glow: emerald for Scrnr */
-    .glass-card:hover {
-      box-shadow: 0 8px 40px -12px rgba(52, 211, 153, 0.12);
-    }
-  </style>
+  }
+</style>
 
-  <script is:inline>
-    // Nav scroll effect
-    const nav = document.getElementById('nav');
-    window.addEventListener('scroll', () => {
-      nav.classList.toggle('scrolled', window.scrollY > 60);
-    }, { passive: true });
+<script>
+  const form = document.getElementById('waitlist-form') as HTMLFormElement | null;
+  const formWrap = document.getElementById('waitlist-form-wrap');
+  const successEl = document.getElementById('waitlist-success');
+  const errorEl = document.getElementById('wl-error');
+  const submitBtn = document.getElementById('wl-submit') as HTMLButtonElement | null;
+  const submitLabel = document.getElementById('wl-submit-label');
 
-    // Waitlist form
-    const form = document.getElementById('waitlist-form');
-    const formWrap = document.getElementById('waitlist-form-wrap');
-    const successEl = document.getElementById('waitlist-success');
-    const errorEl = document.getElementById('wl-error');
-    const submitBtn = document.getElementById('wl-submit');
-    const submitLabel = document.getElementById('wl-submit-label');
-    const arrow = document.getElementById('wl-arrow');
-    const spinner = document.getElementById('wl-spinner');
+  function setLoading(loading: boolean) {
+    if (submitBtn) submitBtn.disabled = loading;
+    if (submitLabel) submitLabel.textContent = loading ? 'Submitting...' : 'Join the Waitlist';
+  }
 
-    function setLoading(loading) {
-      submitBtn.disabled = loading;
-      submitLabel.textContent = loading ? 'Submitting...' : 'Join the Waitlist';
-      arrow.classList.toggle('hidden', loading);
-      spinner.classList.toggle('hidden', !loading);
-    }
-
-    function showError(msg) {
+  function showError(msg: string, field?: string) {
+    if (errorEl) {
       errorEl.textContent = msg;
       errorEl.classList.remove('hidden');
     }
+    if (field) {
+      const el = form?.querySelector<HTMLElement>(`[name="${field}"]`);
+      el?.setAttribute('aria-invalid', 'true');
+      el?.focus();
+    }
+  }
 
-    form && form.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      errorEl.classList.add('hidden');
+  form?.addEventListener('input', (e) => {
+    (e.target as HTMLElement).removeAttribute('aria-invalid');
+  });
 
-      const name = form.querySelector('[name="name"]').value.trim();
-      const email = form.querySelector('[name="email"]').value.trim();
-      const business_type = form.querySelector('[name="business_type"]').value;
-      const notes = form.querySelector('[name="notes"]').value.trim();
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    errorEl?.classList.add('hidden');
 
-      if (!name) return showError('Please enter your name.');
-      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return showError('Please enter a valid email address.');
-      if (!business_type) return showError('Please select your business type.');
+    const value = (name: string) => (form.querySelector<HTMLInputElement | HTMLSelectElement>(`[name="${name}"]`)?.value ?? '').trim();
+    const name = value('name');
+    const email = value('email');
+    const business_type = value('business_type');
+    const notes = value('notes');
 
-      setLoading(true);
+    if (!name) return showError('Please enter your name.', 'name');
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return showError('Please enter a valid email address.', 'email');
+    if (!business_type) return showError('Please select your business type.', 'business_type');
 
-      try {
-        const res = await fetch('/api/waitlist', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ name, email, business_type, notes }),
-        });
-        const data = await res.json();
+    setLoading(true);
 
-        if (res.ok && data.success) {
-          formWrap.classList.add('hidden');
-          successEl.classList.remove('hidden');
-        } else {
-          showError(data.error || 'Something went wrong. Please try again.');
-          setLoading(false);
-        }
-      } catch {
-        showError('Network error. Please try again or email hello@aether8.ai.');
+    try {
+      const res = await fetch('/api/waitlist', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, email, business_type, notes }),
+      });
+      const data = await res.json();
+
+      if (res.ok && data.success) {
+        formWrap?.classList.add('hidden');
+        successEl?.classList.remove('hidden');
+        successEl?.focus();
+      } else {
+        showError(data.error || 'Something went wrong. Please try again.');
         setLoading(false);
       }
-    });
-  </script>
-
-</Layout>
+    } catch {
+      showError('Network error. Please try again or email hello@aether8.ai.');
+      setLoading(false);
+    }
+  });
+</script>

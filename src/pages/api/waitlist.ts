@@ -62,7 +62,7 @@ export const POST: APIRoute = async ({ request }) => {
     await resend.emails.send({
       from: 'Scrnr Waitlist <hello@aether8.ai>',
       to: NOTIFY_EMAIL,
-      subject: `New Scrnr Waitlist Signup — ${name}`,
+      subject: `New Scrnr Waitlist Signup: ${name}`,
       html: `
         <div style="font-family: system-ui, sans-serif; max-width: 560px; padding: 24px;">
           <h2 style="color: #111; margin-bottom: 16px;">New Scrnr Waitlist Signup</h2>
@@ -110,8 +110,8 @@ export const POST: APIRoute = async ({ request }) => {
             about your contact database or current workflow, just reply to this email.
           </p>
           <p style="color: #555; line-height: 1.6;">
-            — The Aether8 team<br/>
-            <a href="https://aether8.ai" style="color: #00d4ff;">aether8.ai</a>
+            The Aether8 team<br/>
+            <a href="https://aether8.ai" style="color: #1f3fd1;">aether8.ai</a>
           </p>
         </div>
       `,

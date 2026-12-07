@@ -5,12 +5,14 @@ interface Props {
 	title?: string;
 	description?: string;
 	ogImage?: string;
+	noindex?: boolean;
 }
 
 const {
 	title = "Aether8 AI Consulting | AI Consultants in London, Ontario",
-	description = "Aether8 AI Consulting Inc — forward-deployed agentic AI engineering for small and medium businesses in London, Ontario and across Canada. Custom AI solutions, workflow automation, and SRE-grade reliability.",
-	ogImage = "/logofinal-transparent.png",
+	description = "Aether8 AI Consulting Inc. Forward-deployed agentic AI engineering for small and medium businesses in London, Ontario and across Canada. Custom AI solutions, workflow automation, and SRE-grade reliability.",
+	ogImage = "/og-home.png",
+	noindex = false,
 } = Astro.props;
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? "https://aether8.ai");
@@ -22,8 +24,8 @@ const localBusinessSchema = {
 	"name": "Aether8 AI Consulting Inc.",
 	"alternateName": "Aether8",
 	"url": "https://aether8.ai",
-	"logo": "https://aether8.ai/logofinal-transparent.png",
-	"image": "https://aether8.ai/logofinal-transparent.png",
+	"logo": "https://aether8.ai/brand/aether8-avatar.png",
+	"image": "https://aether8.ai/og-home.png",
 	"description": description,
 	"email": "hello@aether8.ai",
 	"address": {
@@ -54,6 +56,8 @@ const localBusinessSchema = {
 		"AI Consulting",
 		"Artificial Intelligence Consulting",
 		"Agentic AI Development",
+		"AI Process Engineering",
+		"Business Process Redesign",
 		"AI Workflow Automation",
 		"AI Integration Services",
 		"Machine Learning Consulting",
@@ -102,8 +106,9 @@ const websiteSchema = {
 <html lang="en-CA" class="scroll-smooth">
 	<head>
 		<meta charset="UTF-8" />
-		<meta name="viewport" content="width=device-width" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="apple-touch-icon" href="/brand/aether8-avatar.png" />
 		<link rel="canonical" href={canonicalURL.href} />
 		<meta name="generator" content={Astro.generator} />
 
@@ -112,7 +117,7 @@ const websiteSchema = {
 		<meta name="description" content={description} />
 		<meta name="keywords" content="AI consulting London Ontario, AI consultant Ontario, artificial intelligence consulting Canada, agentic AI, AI automation small business, AI solutions Ontario, machine learning consultant London ON, forward-deployed AI engineering, AI workflow automation, AI integration services" />
 		<meta name="author" content="Aether8 AI Consulting Inc." />
-		<meta name="robots" content="index, follow" />
+		<meta name="robots" content={noindex ? "noindex, nofollow" : "index, follow"} />
 
 		<!-- Geographic Meta -->
 		<meta name="geo.region" content="CA-ON" />
@@ -140,31 +145,24 @@ const websiteSchema = {
 		<script type="application/ld+json" set:html={JSON.stringify(webpageSchema)} />
 		<script type="application/ld+json" set:html={JSON.stringify(websiteSchema)} />
 
-		<!-- Fonts -->
-		<link rel="preconnect" href="https://fonts.googleapis.com" />
-		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-		<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+		<meta name="theme-color" content="#f4eee2" media="(prefers-color-scheme: light)" />
+		<meta name="theme-color" content="#0b0b0c" media="(prefers-color-scheme: dark)" />
+		<script is:inline>document.documentElement.classList.add("js");</script>
 	</head>
-	<body class="bg-[#06060e] text-white overflow-x-hidden selection:bg-cyan-500/30 selection:text-white">
+	<body class="overflow-x-hidden">
+		<a href="#main" class="skip-link btn btn-sm">Skip to content</a>
 		<slot />
-
 		<script is:inline>
-			// Reveal on scroll - using requestAnimationFrame to ensure DOM is ready
-			requestAnimationFrame(() => {
-				const reveals = document.querySelectorAll('.reveal');
-				if (!reveals.length) return;
-
+			(() => {
+				const els = document.querySelectorAll('[data-inview], .steps');
+				if (!('IntersectionObserver' in window)) { els.forEach((e) => e.classList.add('is-in')); return; }
 				const io = new IntersectionObserver((entries) => {
 					entries.forEach((e) => {
-						if (e.isIntersecting) {
-							e.target.classList.add('visible');
-							io.unobserve(e.target);
-						}
+						if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
 					});
-				}, { threshold: 0, rootMargin: '0px 0px 40px 0px' });
-
-				reveals.forEach((el) => io.observe(el));
-			});
+				}, { rootMargin: '0px 0px -12% 0px' });
+				els.forEach((e) => io.observe(e));
+			})();
 		</script>
 	</body>
 </html>
