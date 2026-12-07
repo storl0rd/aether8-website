@@ -76,7 +76,7 @@ const faqSchema = {
 
 <Layout
   title="About Aether8 | AI Consulting Founded by Industry Veterans"
-  description="Aether8 AI Consulting Inc. was founded by a 25-year technology industry veteran who has built systems through the internet, mobile, cloud, and now the AI era. Based in London, Ontario."
+  description="Founded by a 25-year technology veteran who built systems through the internet, mobile, cloud and AI eras. Aether8 AI Consulting, London, Ontario."
   ogImage="/og-home.png"
 >
   <SiteNav current="/about/" />
@@ -199,7 +199,11 @@ const faqSchema = {
     background: var(--color-bg);
   }
   .faq summary::-webkit-details-marker { display: none; }
-  .faq summary:hover { color: var(--color-link); }
+  @media (hover: hover) and (pointer: fine) {
+    .faq summary:hover { color: var(--color-link); }
+  }
+  .faq summary { transition: transform 120ms var(--ease-out-strong); }
+  .faq summary:active { transform: scale(0.99); }
   .faq-icon {
     position: relative;
     width: 16px;

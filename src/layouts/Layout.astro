@@ -6,6 +6,7 @@ interface Props {
 	description?: string;
 	ogImage?: string;
 	noindex?: boolean;
+	schema?: Record<string, unknown>[];
 }
 
 const {
@@ -13,6 +14,7 @@ const {
 	description = "Aether8 AI Consulting Inc. Forward-deployed agentic AI engineering for small and medium businesses in London, Ontario and across Canada. Custom AI solutions, workflow automation, and SRE-grade reliability.",
 	ogImage = "/og-home.png",
 	noindex = false,
+	schema = [],
 } = Astro.props;
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? "https://aether8.ai");
@@ -115,7 +117,6 @@ const websiteSchema = {
 		<!-- Primary Meta -->
 		<title>{title}</title>
 		<meta name="description" content={description} />
-		<meta name="keywords" content="AI consulting London Ontario, AI consultant Ontario, artificial intelligence consulting Canada, agentic AI, AI automation small business, AI solutions Ontario, machine learning consultant London ON, forward-deployed AI engineering, AI workflow automation, AI integration services" />
 		<meta name="author" content="Aether8 AI Consulting Inc." />
 		<meta name="robots" content={noindex ? "noindex, nofollow" : "index, follow"} />
 
@@ -144,6 +145,7 @@ const websiteSchema = {
 		<script type="application/ld+json" set:html={JSON.stringify(localBusinessSchema)} />
 		<script type="application/ld+json" set:html={JSON.stringify(webpageSchema)} />
 		<script type="application/ld+json" set:html={JSON.stringify(websiteSchema)} />
+		{schema.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
 
 		<meta name="theme-color" content="#f4eee2" media="(prefers-color-scheme: light)" />
 		<meta name="theme-color" content="#0b0b0c" media="(prefers-color-scheme: dark)" />

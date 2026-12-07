@@ -20,7 +20,10 @@ export type Bits8Options = {
   reduce: boolean;
   count: number;
   onHalf?: (upper: boolean) => void;
-  onLabels?: (top: { x: number; y: number }, bottom: { x: number; y: number }) => void;
+  // Loop centres in canvas pixels, plus the current scale S (canvas pixels per curve unit).
+  onLabels?: (top: { x: number; y: number }, bottom: { x: number; y: number }, scale: number) => void;
+  // Comet position along the curve (radians, 0 to 2 pi), every live frame.
+  onComet?: (u: number) => void;
 };
 
 const IVORY = '244, 238, 226';
@@ -56,9 +59,11 @@ export function createBits8(canvas: HTMLCanvasElement, opts: Bits8Options) {
   const ctx = canvas.getContext('2d')!;
   let W = 0;
   let H = 0;
+  let dpr = 1;
   const resize = () => {
     const r = canvas.getBoundingClientRect();
-    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    // Full device resolution (3x on iPhones); the phone canvas is small enough that this costs little.
+    dpr = Math.min(3, window.devicePixelRatio || 1);
     W = r.width;
     H = r.height;
     canvas.width = Math.round(W * dpr);
@@ -104,6 +109,7 @@ export function createBits8(canvas: HTMLCanvasElement, opts: Bits8Options) {
   });
 
   let S = 1;
+  let CY = 0;
   const project = (x: number, y: number, z: number, rz: number, ry: number) => {
     // Spin about Z (infinity to 8), then a gentle turn about Y and a fixed tilt about X.
     let cx = Math.cos(rz), sx = Math.sin(rz);
@@ -120,7 +126,7 @@ export function createBits8(canvas: HTMLCanvasElement, opts: Bits8Options) {
     Z = Y * st + Z * ct;
     Y = Y2;
     const persp = 3.4 / (3.4 - Z);
-    return { x: W / 2 + X * S * persp, y: H / 2 + Y * S * persp, z: Z, p: persp };
+    return { x: W / 2 + X * S * persp, y: H / 2 - CY + Y * S * persp, z: Z, p: persp };
   };
 
   const rotateNormal = (nx: number, ny: number, nz: number, rz: number, ry: number) => {
@@ -140,10 +146,17 @@ export function createBits8(canvas: HTMLCanvasElement, opts: Bits8Options) {
     const spin = easeInOut((t - 2.3) / 1.2);
     const rz = spin * (Math.PI / 2);
     // The sideways infinity is twice as wide as the upright 8, so it forms at a size that fits the frame's width
-    // (curve plus tube spans 2.24 units) and grows into the 8 as it spins.
-    const fitInfinity = Math.min(H * 0.45, W / 2.4);
-    const fitEight = Math.min(H * 0.45, W / 1.5);
+    // and grows into the 8 as it spins. Curve plus tube spans 2.24 units sideways and 1.44 upright; the divisors
+    // leave room for the 3D turn, perspective and loose dots so neither shape touches the edge.
+    // Upright, the tilt and perspective make the lower loop draw larger (measured: 1.05 S above centre, 1.19 S below),
+    // so the 8 is lifted by half the difference and sized to keep about 3% clearance at both ends.
+    const fitInfinity = Math.min(H * 0.45, W / 2.7);
+    const fitEight = Math.min(H * 0.42, W / 1.85);
     S = fitInfinity + (fitEight - fitInfinity) * spin;
+    CY = 0.073 * S * spin;
+    // Dots are sized for the desktop 8; scale them with the mark so a small 8 keeps the same fine grain.
+    const unit = Math.min(1, Math.max(0.62, S / 300));
+    const snap = (v: number) => Math.round(v * dpr) / dpr;
     const live = t > 3.5;
     const ry = live ? Math.sin((t - 3.5) * 0.35) * 0.3 * Math.min(1, (t - 3.5) / 2) : 0;
     if (live && !opts.reduce) {
@@ -153,7 +166,7 @@ export function createBits8(canvas: HTMLCanvasElement, opts: Bits8Options) {
     pulse *= Math.pow(0.04, dt);
 
     ctx.clearRect(0, 0, W, H);
-    ctx.font = '600 10px "Archivo Variable", ui-monospace, monospace';
+    ctx.font = `600 ${Math.round(10 * Math.max(0.7, unit))}px "Archivo Variable", ui-monospace, monospace`;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
 
@@ -195,8 +208,8 @@ export function createBits8(canvas: HTMLCanvasElement, opts: Bits8Options) {
       p.ox *= 0.9;
       p.oy *= 0.9;
 
-      const px = Math.round(s.x + p.ox);
-      const py = Math.round(s.y + p.oy);
+      const px = snap(s.x + p.ox);
+      const py = snap(s.y + p.oy);
       const depth = Math.min(1, Math.max(0.35, 0.65 + s.z * 0.5));
 
       if (underGap && k >= 0.85) continue;
@@ -210,17 +223,19 @@ export function createBits8(canvas: HTMLCanvasElement, opts: Bits8Options) {
       if (live && !p.loose) {
         gap = (cometU - (((u % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
       }
-      const size = Math.max(1.6, 2.6 * s.p);
+      const size = snap(Math.max(1.6, 2.6 * s.p) * unit);
       if (gap < 0.55) {
         const heat = 1 - gap / 0.55;
         ctx.fillStyle = `rgba(${SIGNAL}, ${0.35 + 0.65 * heat})`;
-        ctx.fillRect(px - size / 2, py - size / 2, size + heat, size + heat);
+        const hs = size + snap(heat * unit);
+        ctx.fillRect(px - size / 2, py - size / 2, hs, hs);
         continue;
       }
 
       if (p.loose) {
         ctx.fillStyle = `rgba(${IVORY}, ${0.35 * depth + pulse * 0.3})`;
-        ctx.fillRect(px, py, 1.6, 1.6);
+        const ls = snap(1.6 * unit);
+        ctx.fillRect(px, py, ls, ls);
         continue;
       }
       const lit = 0.18 + 0.82 * Math.max(0, rotateNormal(cv * nx, cv * ny, sv, rz, ry)) + pulse * 0.35;
@@ -230,6 +245,7 @@ export function createBits8(canvas: HTMLCanvasElement, opts: Bits8Options) {
     }
 
     if (live) {
+      opts.onComet?.(cometU);
       const upper = Math.cos(cometU) > 0;
       if (upper !== lastHalf) {
         lastHalf = upper;
@@ -239,7 +255,7 @@ export function createBits8(canvas: HTMLCanvasElement, opts: Bits8Options) {
     if (opts.onLabels) {
       const a = project(-0.6, 0, 0, rz, ry);
       const b = project(0.62, 0, 0, rz, ry);
-      opts.onLabels(a.y < b.y ? a : b, a.y < b.y ? b : a);
+      opts.onLabels(a.y < b.y ? a : b, a.y < b.y ? b : a, S);
     }
   }
 
