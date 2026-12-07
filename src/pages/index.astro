@@ -645,7 +645,7 @@ const principles = [
     // The 8: scattered bits gather into infinity, spin into the mark, then flow along it.
     const bits = createBits8(canvas, {
       reduce,
-      count: small ? 1500 : 5400,
+      count: small ? 3000 : 5400,
       onHalf: (upper) => {
         loopTop.classList.toggle('lit', upper);
         loopBottom.classList.toggle('lit', !upper);
