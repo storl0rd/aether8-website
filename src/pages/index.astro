@@ -161,7 +161,7 @@ const principles = [
           <p class="hero-flow">
             <span class="hero-in">Your workflow</span>
             <span class="hero-arrow" aria-hidden="true"><Arrow /></span>
-            <span class="hero-out">Handled, measured, logged</span>
+            <span class="hero-out"></span>
           </p>
           <p class="hero-sub">We redesign the process, build the AI system around how your team actually works, and keep it running in production.</p>
           <div class="hero-actions">
@@ -170,13 +170,11 @@ const principles = [
           </div>
         </div>
         <figure class="hero-figure scroll-sink" aria-hidden="true">
-          <div class="hero-loop">
-            <Mark class="hero-mark" draw id="hero-mark" />
-            <svg class="hero-fx" viewBox="0 0 68.2 105" aria-hidden="true"></svg>
+          <div class="bits-stage">
+            <canvas class="bits-canvas"></canvas>
             <span class="loop-word loop-top label">Intelligent<br />Systems</span>
             <span class="loop-word loop-bottom label">Infinite<br />Possibilities</span>
           </div>
-
         </figure>
       </div>
     </section>
@@ -429,46 +427,45 @@ const principles = [
   .hero-title .line { display: block; overflow: hidden; padding-bottom: 0.1em; }
   .hero-title .word, .hero-rotor { display: inline-block; }
   .hero-flow { margin-top: 1.75rem; display: flex; align-items: center; flex-wrap: wrap; gap: 0.6rem 0.85rem; min-height: 1.6em; font-size: 1.05rem; font-weight: 600; font-stretch: 106%; }
-  .hero-in, .hero-out { display: inline-block; }
+  .hero-in { display: inline-block; }
   .hero-arrow { display: inline-flex; color: rgb(244 238 226 / 0.6); }
-  .hero-out { position: relative; padding-left: 1.05rem; color: rgb(244 238 226 / 0.5); transition: color 300ms ease; }
+  .hero-out { position: relative; padding-left: 1.05rem; color: var(--color-ivory); min-height: 1.2em; }
   .hero-out::before { content: ""; position: absolute; left: 0; top: 50%; width: 8px; height: 8px; margin-top: -4px; background: rgb(244 238 226 / 0.35); transition: background-color 300ms ease; }
-  .hero-flow.done .hero-out { color: var(--color-ivory); }
   .hero-flow.done .hero-out::before { background: var(--color-signal); }
+  .hero-out :global(.w) { display: inline-block; opacity: 0; filter: blur(6px); transform: translateY(4px); transition: opacity 420ms ease, filter 520ms ease, transform 520ms var(--ease-out-strong); }
+  .hero-out :global(.w.in) { opacity: 1; filter: blur(0); transform: none; }
   .hero-sub { margin-top: 1.5rem; max-width: 32rem; font-size: 1.125rem; color: rgb(244 238 226 / 0.85); }
   .hero-actions { margin-top: 2.25rem; display: flex; flex-wrap: wrap; gap: 0.75rem; }
-  .hero-figure { margin: 0; display: flex; flex-direction: column; align-items: center; }
-  .hero-loop { position: relative; height: min(74vh, 47rem); aspect-ratio: 68.2 / 105; }
-  .hero-loop :global(svg) { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-  .hero-loop :global(.hero-mark) { color: var(--color-ultra-deep); }
+  .hero-figure { margin: 0; display: flex; justify-content: center; }
+  .bits-stage { position: relative; width: 100%; height: min(78vh, 50rem); }
+  .bits-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: pan-y; }
   .loop-word {
     position: absolute;
     left: 50%;
+    top: 50%;
     transform: translate(-50%, -50%);
     text-align: center;
     white-space: nowrap;
-    font-size: clamp(0.75rem, 1.15vw, 1.05rem);
+    font-size: clamp(0.75rem, 1.05vw, 1rem);
     line-height: 1.4;
     letter-spacing: 0.2em;
     color: rgb(244 238 226 / 0.82);
-    text-shadow: 0 0 0 rgb(255 122 69 / 0), 0 0 0 rgb(244 238 226 / 0);
-    transition: color 900ms ease, text-shadow 900ms ease;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 600ms ease, color 900ms ease, text-shadow 900ms ease;
   }
-  .loop-word.lit {
-    color: var(--color-ivory);
-    text-shadow: 0 0 14px rgb(255 122 69 / 0.55), 0 0 4px rgb(244 238 226 / 0.45);
-  }
+  .loop-word.shown { opacity: 1; }
+  .loop-word.lit { color: var(--color-ivory); text-shadow: 0 0 14px rgb(255 122 69 / 0.55), 0 0 4px rgb(244 238 226 / 0.45); }
   @media (prefers-reduced-motion: reduce) {
     .loop-word { transition: none; text-shadow: 0 0 10px rgb(255 122 69 / 0.3); }
+    .hero-out :global(.w) { transition: none; opacity: 1; filter: none; transform: none; }
   }
-  .loop-top { top: 24%; }
-  .loop-bottom { top: 79%; }
 
   @media (max-width: 1023px) {
     .hero { min-height: 0; }
     .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; padding-block: 2.5rem 10rem; }
-    .hero-loop { height: 34vh; }
-    .loop-word { font-size: 0.625rem; letter-spacing: 0.14em; line-height: 1.35; }
+    .bits-stage { height: 46vh; }
+    .loop-word { font-size: 0.5625rem; letter-spacing: 0.12em; line-height: 1.3; }
     .hero-flow { font-size: 0.95rem; }
   }
 
@@ -605,23 +602,21 @@ const principles = [
 <script>
   import { animate } from 'motion/mini';
   import { inView, stagger } from 'motion';
+  import { createBits8 } from '../scripts/bits8';
 
-  const NS = 'http://www.w3.org/2000/svg';
-  const IVORY = '#f4eee2';
-  const SIGNAL = '#ff7a45';
-  const LOOP_SECONDS = 4.6;
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const small = window.matchMedia('(max-width: 1023px)').matches;
   const ease = [0.23, 1, 0.32, 1] as const;
 
-  const path = document.querySelector<SVGPathElement>('#hero-mark');
-  const fx = document.querySelector<SVGSVGElement>('.hero-fx');
+  const canvas = document.querySelector<HTMLCanvasElement>('.bits-canvas');
+  const stage = document.querySelector<HTMLElement>('.bits-stage');
+  const loopTop = document.querySelector<HTMLElement>('.loop-top');
+  const loopBottom = document.querySelector<HTMLElement>('.loop-bottom');
   const rotor = document.querySelector<HTMLElement>('.hero-rotor');
-  const flow = document.querySelector<HTMLElement>('.hero-flow');
+  const flowEl = document.querySelector<HTMLElement>('.hero-flow');
   const inEl = document.querySelector<HTMLElement>('.hero-in');
   const outEl = document.querySelector<HTMLElement>('.hero-out');
   const words = document.querySelectorAll<HTMLElement>('.hero-title .word');
-  const loopTop = document.querySelector<HTMLElement>('.loop-top');
-  const loopBottom = document.querySelector<HTMLElement>('.loop-bottom');
   const flows = [
     { word: 'business.', input: 'Your workflow', output: 'Handled, measured, logged' },
     { word: 'sales team.', input: 'Inbound lead', output: 'Qualified, routed to sales' },
@@ -630,99 +625,65 @@ const principles = [
     { word: 'customers.', input: 'Support ticket', output: 'Answered, logged for review' },
   ];
 
-  if (path && fx && rotor && flow && inEl && outEl) {
-    // Sample the loop once so each frame is a cheap lookup.
-    const N = 900;
-    const len = path.getTotalLength();
-    const pts = Array.from({ length: N + 1 }, (_, i) => path.getPointAtLength((i / N) * len));
-    const at = (t: number) => {
-      const u = (((t % 1) + 1) % 1) * N;
-      const i = Math.floor(u), f = u - i;
-      const a = pts[i], b = pts[Math.min(i + 1, N)];
-      return [a.x + (b.x - a.x) * f, a.y + (b.y - a.y) * f];
-    };
-    const dot = (r: number, fill: string, opacity: number) => {
-      const c = document.createElementNS(NS, 'circle');
-      c.setAttribute('r', r.toFixed(2));
-      c.setAttribute('fill', fill);
-      c.setAttribute('opacity', opacity.toFixed(2));
-      fx.appendChild(c);
-      return c;
-    };
-    // A data stream: a solid head, then packets that spread out and fade behind it.
-    const stream = (color: string, count: number, head: number, strength: number) =>
-      Array.from({ length: count }, (_, i) => {
-        const k = i / count;
-        return { c: dot(head * (1 - k * 0.8), color, strength * Math.pow(1 - k, 1.4)), lag: 0.0035 * i + 0.00026 * i * i };
-      });
-    const signal = stream(SIGNAL, 14, 1.5, 1);
-    const echo = stream(IVORY, 14, 1.5, 0.5);
-    let upper: boolean | null = null;
-    const render = (t: number) => {
-      const inUpper = at(t)[1] < 52.5;
-      if (inUpper !== upper) {
-        upper = inUpper;
-        loopTop?.classList.toggle('lit', inUpper);
-        loopBottom?.classList.toggle('lit', !inUpper);
-      }
-      signal.forEach((p) => { const [x, y] = at(t - p.lag); p.c.setAttribute('cx', x.toFixed(2)); p.c.setAttribute('cy', y.toFixed(2)); });
-      echo.forEach((p) => { const [x, y] = at(t + 0.5 - p.lag); p.c.setAttribute('cx', x.toFixed(2)); p.c.setAttribute('cy', y.toFixed(2)); });
-    };
+  if (canvas && stage && loopTop && loopBottom && rotor && flowEl && inEl && outEl) {
+    // The 8: scattered bits gather into infinity, spin into the mark, then flow along it.
+    const bits = createBits8(canvas, {
+      reduce,
+      count: small ? 2200 : 5400,
+      onHalf: (upper) => {
+        loopTop.classList.toggle('lit', upper);
+        loopBottom.classList.toggle('lit', !upper);
+      },
+      onLabels: (a, b) => {
+        loopTop.style.left = `${a.x}px`;
+        loopTop.style.top = `${a.y}px`;
+        loopBottom.style.left = `${b.x}px`;
+        loopBottom.style.top = `${b.y}px`;
+      },
+    });
+    const showLabels = () => { loopTop.classList.add('shown'); loopBottom.classList.add('shown'); };
+    if (reduce) showLabels(); else setTimeout(showLabels, 3400);
+    new IntersectionObserver((entries) => {
+      entries.forEach((e) => (e.isIntersecting ? bits.play() : bits.stop()));
+    }).observe(stage);
 
-    if (reduce) {
-      render(0.32);
-      flow.classList.add('done');
-    } else {
+    // The outcome streams in word by word, sharpening out of a blur.
+    const stream = (text: string) => {
+      outEl.innerHTML = '';
+      flowEl.classList.remove('done');
+      const parts = text.split(' ');
+      parts.forEach((w, i) => {
+        const span = document.createElement('span');
+        span.className = 'w';
+        span.textContent = (i ? ' ' : '') + w;
+        if (i) span.style.whiteSpace = 'pre';
+        outEl.appendChild(span);
+        setTimeout(() => span.classList.add('in'), reduce ? 0 : 180 + i * 140);
+      });
+      setTimeout(() => flowEl.classList.add('done'), reduce ? 0 : 380 + parts.length * 140);
+    };
+    stream(flows[0].output);
+
+    if (!reduce) {
+      inView('.hero', () => {
+        animate(words, { transform: ['translateY(105%)', 'translateY(0)'] }, { delay: stagger(0.07), duration: 0.9, ease });
+        animate(rotor, { transform: ['translateY(105%)', 'translateY(0)'] }, { delay: 0.35, duration: 0.9, ease });
+      }, { amount: 0.2 });
+
       const leave = { transform: 'translateY(-55%)', opacity: 0, filter: 'blur(6px)' };
       const enter = { transform: ['translateY(55%)', 'translateY(0)'], opacity: [0, 1], filter: ['blur(6px)', 'blur(0px)'] };
       let k = 0;
-      let t = 0;
-      let running = false;
-      let raf = 0;
-      let prev = 0;
-      let swapping = false;
-
-      const nextFlow = async () => {
-        k += 1;
-        const f = flows[k % flows.length];
-        swapping = true;
-        flow.classList.remove('done');
-        await animate([rotor, inEl, outEl], leave, { duration: 0.3, ease: 'easeIn' }).finished;
+      setInterval(async () => {
+        if (document.hidden) return;
+        k = (k + 1) % flows.length;
+        const f = flows[k];
+        await animate([rotor, inEl], leave, { duration: 0.3, ease: 'easeIn' }).finished;
         rotor.textContent = f.word;
         inEl.textContent = f.input;
-        outEl.textContent = f.output;
-        await animate([rotor, inEl, outEl], enter, { duration: 0.5, ease, delay: stagger(0.06) }).finished;
-        swapping = false;
-      };
-
-      const frame = (now: number) => {
-        const dt = prev ? Math.min(0.05, (now - prev) / 1000) : 0;
-        prev = now;
-        const before = t;
-        t += dt / LOOP_SECONDS;
-        if (Math.floor(t) !== Math.floor(before)) nextFlow();
-        if (!swapping && t % 1 > 0.82) flow.classList.add('done');
-        render(t);
-        if (running) raf = requestAnimationFrame(frame);
-      };
-      const start = () => { if (running) return; running = true; prev = 0; raf = requestAnimationFrame(frame); };
-      const stop = () => { running = false; cancelAnimationFrame(raf); };
-
-      render(0);
-      fx.style.opacity = '0';
-      let started = false;
-      inView('.hero', () => {
-        if (!started) {
-          started = true;
-          animate(words, { transform: ['translateY(105%)', 'translateY(0)'] }, { delay: stagger(0.07), duration: 0.9, ease });
-          animate(rotor, { transform: ['translateY(105%)', 'translateY(0)'] }, { delay: 0.35, duration: 0.9, ease });
-          animate(fx, { opacity: [0, 1] }, { delay: 1.7, duration: 0.6 });
-          setTimeout(start, 1700);
-        } else {
-          start();
-        }
-        return stop;
-      }, { amount: 0.2 });
+        bits.pulse();
+        stream(f.output);
+        animate([rotor, inEl], enter, { duration: 0.5, ease, delay: stagger(0.06) });
+      }, 4800);
     }
   }
 
