@@ -10,7 +10,7 @@ colors:
   rule: "#d6ccb8"
   paper: "#f4eee2"
   error: "#b42318"
-  signal: "#ff5a1f"
+  signal: "#ff7a45"
   ultra-deep: "#1530a8"
   ultra-wash: "#eef1fd"
   bg: "#f4eee2"
@@ -200,7 +200,7 @@ Brand proportions for every surface (site, decks, proposals, social, print): ivo
 - **Wash** (`ultra-wash`): the Pursuit lead panel and the service-row hover wipe.
 
 ### Signal
-- **Signal Orange** (`signal`, #ff5a1f): ultramarine's complement, used only for live state and one highlight per surface: the dot travelling the hero 8, solid status squares (Accepting new clients, Live), and the underline under "Run." in the process field. Never body text, never a field, under 5% of any surface.
+- **Signal Orange** (`signal`, #ff7a45): ultramarine's complement, used only for live state and one highlight per surface: the comet travelling the hero 8, solid status squares (Accepting new clients, Live), and solid orange display words: the rotating word in the hero headline and "Run." in the process field. #ff7a45 is chosen over a deeper orange because it clears 3:1 contrast as large text on ultramarine. Never body text, never a field, under 5% of any surface.
 
 ### Dark mode
 The site follows the visitor's system setting (`prefers-color-scheme`). Ink (#0b0b0c) becomes the ground, Ivory (#f4eee2) the text, Graphite (#15161a) the raised ground for the closing field, footer and mist bands. Ultramarine fields and the primary button keep #1f3fd1; blue text, links, the nav 8 and table scores switch to Night Ultramarine (#8ea2ff) because ultramarine text fails contrast on ink. Rules become #2a2c33 and the wash becomes #141a3a.
@@ -294,7 +294,7 @@ The one device for every ordered process (Discover / Deploy / Run, product how-i
 Product proof rendered as data, not screenshots. A white table framed by a 2px ink outline, with an ink caption bar carrying a label-style title (Product / View). Label-style slate column heads, 1px hairline rows, first column semibold, last column right-aligned, tabular, bold, ultramarine score; a muted row in slate shows a non-qualifying record. Numeric scores carry a 3px bar (no track) scaled to the score; rows cascade in 60ms apart and the bars grow when the table enters the viewport. Always footed by a hairline and an "Illustrative sample" disclosure.
 
 ### Colour Fields
-- **Hero field:** the homepage first viewport is a full ultramarine field. A poster headline in white, "Intelligence built for your [word]", where the last word cycles business, sales team, operations, marketing, customers under the Signal underline. Beneath it a flow line names the matching workflow (input, arrow, outcome). The whole Over-Under 8 sits in the right five columns in Deep Ultramarine, with the tagline centred under it. Talk to Us (ivory button) and How we work (white outline) sit under the copy. On phones the copy stacks above the 8.
+- **Hero field:** the homepage first viewport is a full ultramarine field. A poster headline in ivory, "Intelligence built for your [word]", where the last word cycles business, sales team, operations, marketing, customers, set in solid Signal Orange (no underline). Beneath it a flow line names the matching workflow (input, arrow, outcome). The whole Over-Under 8 sits in the right five columns in Deep Ultramarine, with the tagline centred under it. Talk to Us (ivory button) and How we work (white outline) sit under the copy. On phones the copy stacks above the 8.
 - **Ultramarine field:** full-bleed section, white display headline, 85% white body, white sequence line, an oversized cropped 8 in Deep Ultramarine behind the content. One per page besides the hero.
 - **Ink closing field:** carries the oversized 8 at 7% white. The closing CTA (display headline, 80% white body, primary button with white hover, email link) flowing into the ink footer, whose columns use label heads at 55% white and a 15% white hairline above the legal row.
 - **Mist band:** a quiet section on the homepage for principles, items ruled in 2px ink.

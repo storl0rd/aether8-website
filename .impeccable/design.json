@@ -118,8 +118,8 @@
       "signal": {
         "role": "signal",
         "displayName": "Signal Orange",
-        "canonical": "#ff5a1f",
-        "purpose": "Live state and one highlight per surface: hero signal dot, solid status squares, the underline under Run. Never text or fields; under 5% of a surface."
+        "canonical": "#ff7a45",
+        "purpose": "Live state and orange display words: hero comet, solid status squares, the rotating hero word and Run. #ff7a45 clears 3:1 as large text on ultramarine. Never body text or fields; under 5% of a surface."
       },
       "ultra-deep": {
         "role": "supporting",
