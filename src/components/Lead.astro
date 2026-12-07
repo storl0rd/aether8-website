@@ -1,0 +1,22 @@
+---
+interface Props {
+  text: string;
+  class?: string;
+  on?: 'paper' | 'field';
+}
+
+const { text, class: className = '', on = 'paper' } = Astro.props;
+const cut = text.search(/[.:?!](\s|$)/);
+const lead = cut === -1 ? text : text.slice(0, cut + 1);
+const rest = cut === -1 ? '' : text.slice(cut + 1).trim();
+---
+
+<p class={className}>
+  <span class:list={['lead-in', on === 'field' ? 'text-ivory' : 'text-fg']}>{lead}</span>{rest && ` ${rest}`}
+</p>
+
+<style>
+  .lead-in {
+    font-weight: 560;
+  }
+</style>
